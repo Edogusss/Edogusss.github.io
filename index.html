@@ -214,8 +214,12 @@ a{color:inherit}
 .code .p{color:#FF8FB0;word-break:break-all}
 .code .r{color:#7CF0B4}
 /* site */
-.sky{width:min(100%,480px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%, #18233A 0%, #0A1322 70%);position:relative;overflow:hidden;box-shadow:0 40px 90px -40px rgba(11,21,38,.6)}
-.sky canvas{position:absolute;inset:0;width:100%;height:100%}
+.mini{width:min(100%,520px);background:#fff;border-radius:12px;box-shadow:0 40px 90px -40px rgba(11,21,38,.45),0 0 0 1px rgba(11,21,38,.08);overflow:hidden}
+.mini .scr{position:relative;aspect-ratio:16/11;background:var(--paper)}
+.mini canvas{position:absolute;inset:0;width:100%;height:100%}
+.mini .mt{position:absolute;left:7%;bottom:9%;font-size:clamp(20px,2.6vw,34px);font-weight:800;letter-spacing:-.045em;line-height:.95;pointer-events:none}
+.mini .mc{position:absolute;right:6%;bottom:10%;font-size:11px;color:var(--ink-2);display:flex;gap:6px;align-items:center}
+.mini .mc i{width:6px;height:6px;border-radius:50%;background:var(--signal)}
 
 /* skills */
 .skills{padding:clamp(80px,12vh,140px) 0}
@@ -242,14 +246,6 @@ a{color:inherit}
 .all a:hover{background:var(--ink);color:var(--paper)}
 @media (max-width:700px){.post{grid-template-columns:minmax(0,1fr) auto}.post .kind{grid-column:1/-1}.post .kind b{display:inline;margin-right:8px}}
 
-/* evren band */
-.evren{margin:clamp(40px,8vh,80px) var(--pad) clamp(80px,12vh,140px);border-radius:16px;background:#0A1322;color:#F0E8DC;position:relative;overflow:hidden;text-decoration:none;display:block;min-height:340px}
-.evren canvas{position:absolute;inset:0;width:100%;height:100%}
-.evren .in{position:relative;padding:clamp(32px,5vw,64px);max-width:640px}
-.evren h2{font-size:clamp(32px,4.4vw,64px);letter-spacing:-.04em;line-height:1;font-weight:800;margin-bottom:18px}
-.evren p{color:#B8C0D0;max-width:44ch}
-.evren .cta{display:inline-block;margin-top:28px;font-weight:600;padding:12px 22px;border-radius:999px;background:#F0E8DC;color:#0A1322;transition:transform .4s var(--ease)}
-.evren:hover .cta{transform:translateX(8px)}
 
 /* contact */
 .contact{padding:clamp(100px,18vh,220px) var(--pad) 48px;background:var(--ink);color:var(--paper)}
@@ -400,15 +396,6 @@ a{color:inherit}
   <div class="all"><a href="yazilar.html" data-i18n="all_posts">Tüm yazılar</a></div>
 </section>
 
-<a class="evren" href="evren.html" id="evrenBand">
-  <canvas id="evrenCv" aria-hidden="true"></canvas>
-  <div class="in">
-    <h2 data-i18n="ev_h">Kariyerimi bir de evren olarak gez.</h2>
-    <p data-i18n="ev_p">Deneyimlerim, projelerim ve yeteneklerim birbirine bağlı yıldızlar olarak zamanda ilerliyor. Kaydırarak yıllar arasında gez, sürükleyerek ağı oynat.</p>
-    <span class="cta" data-i18n="ev_cta">Evren'i aç</span>
-  </div>
-</a>
-
 <footer class="contact" id="iletisim">
   <p class="lead" data-i18n="c_lead">Bir test, bir proje ya da sadece bir soru için yazabilirsin.</p>
   <a class="hello" id="hello" href="#" data-i18n="hello">Merhaba de.</a>
@@ -417,7 +404,7 @@ a{color:inherit}
   <div class="socials" id="socials"></div>
   <div class="foot">
     <span>© <span id="yr"></span> Doğukan Sansar</span>
-    <nav><a href="evren.html" data-i18n="f_evren">Evren görünümü</a><a href="yazilar.html" data-i18n="f_blog">CTF ve blog</a><a href="#top" data-i18n="top">Başa dön</a></nav>
+    <nav><a href="yazilar.html" data-i18n="f_blog">CTF ve blog</a><a href="#top" data-i18n="top">Başa dön</a></nav>
   </div>
 </footer>
 
@@ -433,7 +420,7 @@ const STR = {
     manifesto:"Bir sistemin ne kadar güvenli olduğunu anlamanın dürüst bir yolu var: ona gerçekten saldırmak. Ben bunu izinle, raporla ve her bulguyu nasıl kapatacağınızı göstererek yapıyorum.",
     scan_touch:"Parmağını gezdir, açıkları bul:",
     f_role:"Rol", f_org:"Şirket", f_since:"Başlangıç", f_lang:"Diller",
-    feat:"Öne çıkan", with:"ile", read:"Yazıyı oku", open_evren:"Evren'i aç", langs:"Diller",
+    feat:"Öne çıkan", with:"ile", read:"Yazıyı oku", langs:"Diller", found:"açık bulundu",
     post:"Blog", ctf:"CTF", min:"dk"
   },
   en:{
@@ -453,13 +440,12 @@ const STR = {
     s3:"Tooling and writing", s3p:"I build the tools I need and share what I learn through CTF write-ups and blog posts.",
     s3a:"Security extensions and test labs", s3b:"An AI assistant and automations", s3c:"CTF write-ups and security articles in Turkish",
     proj_h:"Projects", proj_p:"Outside work, I build the tools I need myself.",
-    feat:"Featured", with:"with", read:"Read the post", open_evren:"Open the universe", langs:"Languages",
+    feat:"Featured", with:"with", read:"Read the post", langs:"Languages", found:"flaws found",
     skills_h:"Skills",
     wr_h:"CTF & blog", wr_p:"My latest posts and CTF write-ups (in Turkish).", all_posts:"All posts",
     post:"Blog", ctf:"CTF", min:"min",
-    ev_h:"Explore my career as a universe.", ev_p:"My experience, projects and skills move through time as connected stars. Scroll to travel through the years, drag to play with the web.", ev_cta:"Open the universe",
     c_lead:"Write to me about a test, a project or just a question.", hello:"Say hello.", copied:"Copied", hint:"Click the address to copy it.",
-    f_evren:"Universe view", f_blog:"CTF & blog", top:"Back to top"
+    f_blog:"CTF & blog", top:"Back to top"
   }
 };
 const ORBIT = {
@@ -566,7 +552,7 @@ const VISUALS = {
     </svg><div class="lab-status" data-labstatus></div></div>`,
   xsslab: () => `<div class="xss"><div class="levels">${Array.from({length:12},(_, i)=>`<span>${i+1}</span>`).join("")}</div>
       <div class="code" data-code></div></div>`,
-  site: () => `<div class="sky"><canvas data-sky></canvas></div>`
+  site: () => `<div class="mini"><div class="bar"><i></i><i></i><i></i><span class="url">edogusss.github.io</span></div><div class="scr"><canvas data-mini></canvas><div class="mt" data-mt></div><div class="mc"><i></i><span data-mc></span></div></div></div>`
 };
 const LVL_EN = {Kolay:"Easy", Orta:"Medium", Zor:"Hard", AD:"AD"};
 
@@ -577,7 +563,6 @@ function renderProjects(){
     const tag = [i === 0 ? S("feat") : "", String(year), w].filter(Boolean).join(" · ");
     const links = [];
     if (p.url) links.push(`<a class="plink" href="${esc(p.url)}">${esc(S("read"))}</a>`);
-    if (p.id === "site") links.push(`<a class="plink" href="evren.html">${esc(S("open_evren"))}</a>`);
     return `<article class="pblock" data-id="${esc(p.id)}">
       <div class="tag">${tag}</div>
       <h3>${esc(T(p.title))}</h3>
@@ -648,7 +633,10 @@ const PLAY = {
     };
     XSS.forEach((_,k) => later(() => show(k), k*1100));
   },
-  site(v){ startSky(v.querySelector("[data-sky]"), 70); }
+  site(v){
+    v.querySelector("[data-mt]").innerHTML = [S("h1a"),S("h1b"),S("h1c")].map(esc).join("<br>");
+    startMini(v.querySelector("[data-mini]"), v.querySelector("[data-mc]"));
+  }
 };
 
 let io;
@@ -667,29 +655,33 @@ function observeProjects(){
   $$(".pblock").forEach(b => io.observe(b));
 }
 
-/* ---------- küçük yıldız ağı (Bu site + Evren bandı) ---------- */
-const skies = new Map();
-function startSky(cv, N){
-  if (!cv || skies.has(cv)) return;
-  const ctx = cv.getContext("2d"); let W, H, dpr;
-  const pts = Array.from({length:N}, () => ({x:Math.random(), y:Math.random(), vx:(Math.random()-.5)*.0006, vy:(Math.random()-.5)*.0006, r:Math.random()*1.8+.6, c:Math.random()}));
-  function size(){ dpr = Math.min(devicePixelRatio||1,2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+/* ---------- "Bu site" sahnesi: açılıştaki tarayıcının küçük kopyası ---------- */
+const minis = new Set();
+function startMini(cv, label){
+  if (!cv || minis.has(cv)) return; minis.add(cv);
+  const ctx = cv.getContext("2d"); let W, H, dots = [], found = 0, t = 0;
+  function size(){
+    const dpr = Math.min(devicePixelRatio||1,2); W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    dots = []; found = 0; const G = 16;
+    for (let y = G/2; y < H; y += G) for (let x = G/2; x < W; x += G) dots.push({x, y, s:0, v:Math.random() < .03 && y < H*.5, f:false});
+  }
   size(); addEventListener("resize", size);
-  const col = c => c < .15 ? "242,140,56" : c < .5 ? "79,143,230" : "240,232,220";
   function draw(){
-    ctx.clearRect(0,0,W,H);
-    for (const p of pts){ p.x += p.vx; p.y += p.vy; if (p.x<0||p.x>1) p.vx*=-1; if (p.y<0||p.y>1) p.vy*=-1; }
-    for (let i=0;i<pts.length;i++) for (let j=i+1;j<pts.length;j++){
-      const a = pts[i], b = pts[j], d = Math.hypot((a.x-b.x)*W,(a.y-b.y)*H);
-      if (d < 90){ ctx.strokeStyle = `rgba(160,180,220,${(1-d/90)*.35})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x*W,a.y*H); ctx.lineTo(b.x*W,b.y*H); ctx.stroke(); }
+    t += .012; ctx.clearRect(0,0,W,H);
+    const mx = W*(.5+.38*Math.sin(t*1.3)), my = H*(.3+.18*Math.sin(t*2.1+1)), R = 70;
+    for (const d of dots){
+      const dist = Math.hypot(d.x-mx, d.y-my), k = Math.max(0,1-dist/R); d.s += (k-d.s)*.2;
+      if (d.v && !d.f && dist < 24){ d.f = true; found++; }
+      ctx.fillStyle = d.f ? "#FF3D71" : d.s > .02 ? `rgba(51,70,255,${.35+d.s*.65})` : "rgba(11,21,38,.2)";
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.f ? 3 : .9 + d.s*1.6, 0, Math.PI*2); ctx.fill();
     }
-    for (const p of pts){ ctx.fillStyle = `rgba(${col(p.c)},.95)`; ctx.beginPath(); ctx.arc(p.x*W,p.y*H,p.r,0,Math.PI*2); ctx.fill(); }
+    ctx.strokeStyle = "rgba(51,70,255,.2)"; ctx.beginPath(); ctx.arc(mx,my,R*.7,0,Math.PI*2); ctx.stroke();
+    if (label) label.textContent = found + " " + S("found");
     if (!reduce && cv.isConnected) requestAnimationFrame(draw);
   }
-  skies.set(cv, true); draw();
+  draw();
 }
-const evIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ startSky($("#evrenCv"), 90); evIO.disconnect(); } }));
-evIO.observe($("#evrenBand"));
 
 /* ---------- dil ---------- */
 let orbitDone = false;

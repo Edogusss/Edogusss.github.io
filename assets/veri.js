@@ -1,9 +1,8 @@
 /* =========================================================================
    SİTENİN TÜM İÇERİĞİ — Bilgilerini güncellemek için yalnızca bu dosyayı düzenle.
-   Klasik CV (index.html), Evren görünümü (evren.html) ve mobil sürümler buradan okur.
+   Ana sayfa (index.html) hakkımda, deneyim, projeler ve yetenekler bölümlerini buradan okur.
    Metinler { tr: "...", en: "..." } şeklinde ya da tek dilde düz yazı olabilir.
-   ITEMS içindeki her öğe Evren görünümünde bir yıldızdır; "links" ile başka öğelere bağlanır.
-   Yeteneklerin yılı otomatik hesaplanır (onu kullanan ilk öğenin yılı).
+   Projelerde "links" ile yeteneklere bağlantı verilir; proje kartında etiket olarak görünürler.
    ========================================================================= */
 const PROFILE = {
   name: "Doğukan Sansar",
@@ -52,9 +51,9 @@ const ITEMS = [
     desc: { tr: "Kendi sunucumda çalışan, WhatsApp ve Telegram üzerinden konuşan, sesle uyanan ve sesimden beni tanıyan yapay zekâ asistanı. Takvim, mail, hatırlatma ve toplantı notlarını tek yerde topluyor.",
             en: "A self-hosted AI assistant that talks over WhatsApp and Telegram, wakes up by voice and recognises me by my voice. It brings calendar, mail, reminders and meeting notes together." },
     links: ["me", "python", "fastapi", "nextjs", "ts", "docker", "postgres", "redis", "llm", "voice"], url: "yazi.html?y=orbit" },
-  { id: "site", type: "project", year: 2026.8, title: { tr: "Bu site", en: "This site" },
-    desc: { tr: "Kariyerimi canlı bir ağ olarak gösteren etkileşimli özgeçmiş; CTF çözümlerim ve blog yazılarım için ayrı bir bölümü var.",
-            en: "An interactive resume showing my career as a living network, with a section for my CTF write-ups and blog posts." },
+  { id: "site", type: "project", year: 2026.97, title: { tr: "Bu site", en: "This site" },
+    desc: { tr: "Şu an gezdiğin site: imleçle açık aranan bir açılış, kaydırdıkça dolan metinler, her projeye özel hareketli sahneler ve Markdown dosyalarından kendiliğinden oluşan bir CTF ve blog bölümü.",
+            en: "The site you're on: an opening where you hunt for flaws with your cursor, text that fills as you scroll, an animated scene for every project and a CTF and blog section built automatically from Markdown files." },
     links: ["me", "js"], url: "yazi.html?y=bu-site" },
   { id: "reconsuite", type: "project", year: 2026.72, title: "ReconSuite",
     with: { name: "Mert Ergün", url: "https://github.com/Mert305" },
@@ -102,9 +101,8 @@ const withHtml = (x) => {
   return lang === "tr" ? `${a} ile` : `with ${a}`;
 };
 const SKILL_GROUPS = { sec: { tr: "Güvenlik", en: "Security" }, tool: { tr: "Araçlar", en: "Tools" }, dev: { tr: "Yazılım", en: "Development" }, ai: { tr: "Yapay Zekâ", en: "AI" } };
-// Sayfa mobil/ klasöründeyse site köküne giden bağlantıların başına ../ eklenir
-const BASE = /\/mobil\//.test(location.pathname) ? "../" : "";
-const rootUrl = (u) => (!u || /^(https?:|mailto:|\.\.\/|\/|#)/.test(u) ? u : BASE + u);
+const BASE = "";
+const rootUrl = (u) => u;
 async function loadPosts() {
   try { const r = await fetch(BASE + "yazilar/liste.json", { cache: "no-cache" }); return r.ok ? await r.json() : []; } catch (e) { return []; }
 }

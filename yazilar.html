@@ -1,44 +1,44 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yazılar — Doğukan Sansar</title>
-<meta name="description" content="Doğukan Sansar — CTF çözümleri ve blog yazıları">
+<title>CTF ve blog — Doğukan Sansar</title>
+<meta name="description" content="Doğukan Sansar'ın CTF çözümleri ve siber güvenlik yazıları.">
+<meta name="theme-color" content="#F2F4F7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/yazilar.css">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/blog.css">
 </head>
 <body>
-<nav></nav>
+<header class="nav"></header>
 
-<main class="wrap">
-  <header class="hero">
-    <div class="terminal">
-      <div class="term-bar"><i></i><i></i><i></i><small>~/yazilar</small></div>
-      <div class="term-body">
-        <div><span class="prompt">$</span> ls -la ~/yazilar</div>
-        <h1 id="title"></h1>
-        <p class="sub" id="sub"></p>
-        <div class="stats" id="stats"></div>
-      </div>
-    </div>
-  </header>
+<main>
+  <section class="lhead">
+    <h1 id="title">CTF ve blog</h1>
+    <p id="sub"></p>
+    <div class="stats" id="stats"></div>
+  </section>
 
   <div class="controls">
     <div class="tabs" id="tabs" role="tablist"></div>
-    <input class="search" id="search" type="search" autocomplete="off">
+    <label class="search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+      <input type="search" id="search" autocomplete="off">
+    </label>
+    <div class="active-tag" id="activeTag"></div>
   </div>
-  <div class="active-tag" id="active-tag"></div>
-  <div class="posts" id="posts"></div>
+
+  <div class="plist" id="posts"></div>
 </main>
 
-<footer></footer>
+<footer class="foot"></footer>
 
-<script src="assets/yazilar.js"></script>
+<script src="assets/blog.js"></script>
 <script>
-let all = [], error = false;
+{
+let all = [], error = false, first = true;
 const params = new URLSearchParams(location.search);
 let filter = ["ctf", "blog"].includes(params.get("tur")) ? params.get("tur") : "all";
 let tag = params.get("etiket") || "";
@@ -58,61 +58,58 @@ function render() {
   $("title").textContent = t.title;
   $("sub").textContent = t.sub;
   $("search").placeholder = t.search;
+  $("search").setAttribute("aria-label", t.search);
 
-  const ctf = all.filter((p) => p.tur === "ctf"), blog = all.filter((p) => p.tur === "blog");
+  const ctf = all.filter((p) => p.tur === "ctf"), blog = all.filter((p) => p.tur !== "ctf");
   const plats = new Set(ctf.map((p) => p.platform).filter(Boolean));
   $("stats").innerHTML = error ? "" :
-    `<span><b>${ctf.length}</b> ${t.ctfCount}</span><span><b>${blog.length}</b> ${t.blogCount}</span>` +
-    (plats.size ? `<span><b>${plats.size}</b> ${t.platforms}</span>` : "");
+    `<div><b>${blog.length}</b><span>${t.blogCount}</span></div><div><b>${ctf.length}</b><span>${t.ctfCount}</span></div>` +
+    (plats.size ? `<div><b>${plats.size}</b><span>${t.platforms}</span></div>` : "");
 
-  $("tabs").innerHTML = [["all", t.all, all.length], ["ctf", t.ctf, ctf.length], ["blog", t.blog, blog.length]]
-    .map(([k, label, n]) => `<button class="tab ${filter === k ? "on" : ""}" data-k="${k}" role="tab" aria-selected="${filter === k}">${label}<span class="n">${n}</span></button>`).join("");
-  $("tabs").querySelectorAll(".tab").forEach((b) => (b.onclick = () => { filter = b.dataset.k; syncUrl(); render(); }));
+  $("tabs").innerHTML = [["all", t.all, all.length], ["blog", t.post, blog.length], ["ctf", t.ctf, ctf.length]]
+    .map(([k, label, n]) => `<button type="button" class="${filter === k ? "on" : ""}" data-k="${k}" role="tab" aria-selected="${filter === k}">${label}<span class="n">${n}</span></button>`).join("");
+  $("tabs").querySelectorAll("button").forEach((b) => (b.onclick = () => { filter = b.dataset.k; syncUrl(); render(); }));
 
-  $("active-tag").innerHTML = tag ? `${t.tagFilter} <b>#${esc(tag)}</b> <button id="clear-tag">${t.clear}</button>` : "";
-  if (tag) $("clear-tag").onclick = () => { tag = ""; syncUrl(); render(); };
+  $("activeTag").innerHTML = tag ? `${t.tagFilter} <b>#${esc(tag)}</b> <button type="button" id="clearTag">${t.clear}</button>` : "";
+  if (tag) $("clearTag").onclick = () => { tag = ""; syncUrl(); render(); };
 
   if (error) { $("posts").innerHTML = `<div class="empty">${t.offline}</div>`; return; }
 
   const q = query.toLocaleLowerCase("tr");
   const list = all.filter((p) =>
-    (filter === "all" || p.tur === filter) &&
+    (filter === "all" || (filter === "ctf" ? p.tur === "ctf" : p.tur !== "ctf")) &&
     (!tag || (p.etiketler || []).includes(tag)) &&
     (!q || [p.baslik, p.ozet, p.platform, p.kategori, ...(p.etiketler || [])].join(" ").toLocaleLowerCase("tr").includes(q)));
 
-  if (!list.length) {
-    $("posts").innerHTML = `<div class="empty">${all.length ? t.noMatch : t.empty}</div>`;
-    return;
-  }
-  $("posts").innerHTML = list.map((p) => {
+  if (!list.length) { $("posts").innerHTML = `<div class="empty">${all.length ? t.noMatch : t.empty}</div>`; return; }
+
+  $("posts").innerHTML = list.map((p, i) => {
     const d = new Date(p.tarih + "T12:00:00");
-    const ctfMeta = p.tur === "ctf"
-      ? [p.platform, p.kategori].filter(Boolean).map(esc).join(" · ") +
-        (p.zorluk ? ` · <span class="diff ${esc(p.zorluk.toLocaleLowerCase("tr"))}">● ${esc(p.zorluk)}</span>` : "")
-      : "";
-    return `<a class="post" href="yazi.html?y=${encodeURIComponent(p.slug)}">
-      <div class="when"><b>${isNaN(d) ? "" : d.getDate()}</b>${esc(fmtDate(p.tarih, "short").replace(/^\d+\s*/, ""))} ${isNaN(d) ? "" : d.getFullYear()}</div>
+    const isCtf = p.tur === "ctf";
+    const ctfMeta = isCtf ? [p.platform, p.kategori].filter(Boolean).map(esc).join(" · ") : "";
+    const diff = isCtf && p.zorluk ? `<span class="diff ${esc(String(p.zorluk).toLocaleLowerCase("tr"))}">${esc(diffText(p.zorluk))}</span>` : "";
+    return `<a class="prow${first ? " enter" : ""}" style="animation-delay:${first ? i * 60 : 0}ms" href="yazi.html?y=${encodeURIComponent(p.slug)}">
+      <div class="when">${isNaN(d) ? "" : `<b>${d.getDate()}</b>${esc(fmtDate(p.tarih, { month: "short", year: "numeric" }))}`}</div>
       <div>
-        <div class="meta-line"><span class="badge ${p.tur}">${p.tur === "ctf" ? "CTF" : "Blog"}</span>${ctfMeta ? `<span>${ctfMeta}</span>` : ""}<span>${p.dakika} ${t.min}</span></div>
+        <div class="meta-line"><span class="badge ${isCtf ? "ctf" : ""}">${isCtf ? "CTF" : "Blog"}</span>${ctfMeta ? `<span>${ctfMeta}</span>` : ""}${diff}${p.dakika ? `<span>${p.dakika} ${t.min}</span>` : ""}</div>
         <h2>${esc(p.baslik)}</h2>
         ${p.ozet ? `<p>${esc(p.ozet)}</p>` : ""}
         ${(p.etiketler || []).length ? `<div class="tags">${p.etiketler.map((x) => `<span class="tag" data-tag="${esc(x)}">#${esc(x)}</span>`).join("")}</div>` : ""}
       </div>
+      <span class="go">${ARROW}</span>
     </a>`;
   }).join("");
-  // Etikete tıklayınca o etikete göre süz (yazıya gitmeden)
+  first = false;
   $("posts").querySelectorAll(".tag").forEach((el) => (el.onclick = (e) => {
-    e.preventDefault(); tag = el.dataset.tag; syncUrl(); render(); scrollTo({ top: 0 });
+    e.preventDefault(); tag = el.dataset.tag; syncUrl(); render();
+    scrollTo({ top: document.querySelector(".controls").offsetTop - 10, behavior: "smooth" });
   }));
 }
 
 $("search").addEventListener("input", (e) => { query = e.target.value.trim(); render(); });
-
 mountChrome(render);
-loadList()
-  .then((list) => { all = list; })
-  .catch(() => { error = true; })
-  .finally(render);
+loadList().then((l) => { all = l; }).catch(() => { error = true; }).finally(render);
+}
 </script>
 </body>
 </html>
