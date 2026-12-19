@@ -84,6 +84,39 @@ const ITEMS = [
   { id: "voice", type: "skill", title: { tr: "Ses Tanıma (Whisper, Vosk)", en: "Speech (Whisper, Vosk)" }, group: "ai" },
 ];
 
+/* ---- Şu an: günlük program (İstanbul saatiyle). Saatleri ve konuları buradan değiştirebilirsin.
+   "items" birden fazlaysa o saat aralığında sırayla döner. "to" gece yarısını geçebilir (ör. 22:00 → 02:00). */
+const SCHEDULE = {
+  timezone: "Europe/Istanbul",
+  blocks: [
+    { from: "02:00", to: "07:00", kind: "sleep",
+      title: { tr: "Uyuyorum", en: "Asleep" },
+      items: { tr: ["Yazarsan sabah dönerim."], en: ["Write to me and I'll reply in the morning."] } },
+    { from: "07:00", to: "09:00", kind: "road",
+      title: { tr: "Yoldayım", en: "On the road" },
+      items: { tr: ["İşe gidiyorum, mesajlara biraz geç dönebilirim."], en: ["Heading to work, I may reply a little late."] } },
+    { from: "09:00", to: "17:00", kind: "work",
+      title: { tr: "ForDefence'ta çalışıyorum", en: "Working at ForDefence" },
+      items: {
+        tr: ["Web uygulaması testi", "Phishing simülasyonu", "Ağ altyapısı testi", "Active Directory keşfi", "API güvenlik testi", "Pentest raporu yazımı", "Bulgular için çözüm önerileri"],
+        en: ["Web application testing", "Phishing simulation", "Network infrastructure testing", "Active Directory recon", "API security testing", "Writing a pentest report", "Remediation advice for findings"] } },
+    { from: "17:00", to: "19:00", kind: "road",
+      title: { tr: "Yoldayım", en: "On the road" },
+      items: { tr: ["Eve dönüyorum."], en: ["Heading home."] } },
+    { from: "19:00", to: "20:00", kind: "break",
+      title: { tr: "Akşam molası", en: "Evening break" },
+      items: { tr: ["Biraz dinleniyorum."], en: ["Taking a short break."] } },
+    { from: "20:00", to: "22:00", kind: "sport",
+      title: { tr: "Spordayım", en: "Training" },
+      items: { tr: ["Antrenman saati."], en: ["Workout time."] } },
+    { from: "22:00", to: "02:00", kind: "projects",
+      title: { tr: "Kişisel projelerimdeyim", en: "On my own projects" },
+      items: {
+        tr: ["Orbit'e yeni bir özellik", "ReconSuite'e yeni modül", "XSS Akademi'ye yeni seviye", "Yeni bir CTF makinesi", "Bir blog yazısı", "Test labında yeni senaryo"],
+        en: ["A new feature for Orbit", "A new module for ReconSuite", "A new level for XSS Academy", "A new CTF machine", "A blog post", "A new scenario in the test lab"] } },
+  ],
+};
+
 /* ---- Ortak yardımcılar ---- */
 let lang = null;
 try { lang = localStorage.getItem("lang"); } catch (e) {}

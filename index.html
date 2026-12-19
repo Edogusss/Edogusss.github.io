@@ -81,6 +81,42 @@ a{color:inherit}
 .avail i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
 @media (max-width:820px){.about{grid-template-columns:1fr}.portrait{max-width:320px}}
 
+/* now */
+.now{padding:clamp(60px,10vh,120px) var(--pad)}
+.now-top{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.clock{font-size:clamp(72px,12vw,190px);font-weight:800;letter-spacing:-.06em;line-height:.82;font-variant-numeric:tabular-nums}
+.clock .colon{animation:blink 2s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.clock-sub{font-size:15px;color:var(--ink-2);margin-top:14px;display:flex;align-items:center;gap:8px}
+.clock-sub i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:ping2 2s infinite}
+@keyframes ping2{0%{box-shadow:0 0 0 0 rgba(22,179,100,.5)}70%,100%{box-shadow:0 0 0 9px rgba(22,179,100,0)}}
+.status .lbl{font-size:15px;color:var(--ink-2);margin-bottom:6px}
+.status h3{font-size:clamp(30px,3.8vw,58px);letter-spacing:-.04em;line-height:1;font-weight:800}
+.rot{position:relative;height:1.35em;overflow:hidden;font-size:clamp(20px,2vw,30px);font-weight:600;letter-spacing:-.02em;color:var(--blue);margin-top:14px}
+.rot span{position:absolute;left:0;top:0;white-space:nowrap;transition:transform .7s var(--ease), opacity .7s var(--ease)}
+.rot span.out{transform:translateY(-110%);opacity:0}
+.rot span.in{transform:translateY(110%);opacity:0}
+.day{margin-top:clamp(48px,8vh,80px)}
+.track{position:relative;height:64px;display:flex;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--mist)}
+.seg{position:relative;height:100%;border-right:1px solid rgba(255,255,255,.5);transition:filter .3s}
+.seg:last-child{border-right:0}
+.k-sleep{background:#DDE2EA}
+.k-road{background:#C9D0DB}
+.k-work{background:var(--blue)}
+.k-break{background:#E7EBF1}
+.k-sport{background:var(--ok)}
+.k-projects{background:var(--ink)}
+.seg span{position:absolute;left:10px;right:6px;top:0;bottom:0;display:flex;align-items:center;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;color:var(--ink);line-height:1}
+.k-work span,.k-projects span,.k-sport span{color:#fff}
+.seg.cur{box-shadow:inset 0 0 0 3px var(--signal)}
+.marker{position:absolute;top:-10px;bottom:-10px;width:2px;background:var(--signal);transform:translateX(-1px);pointer-events:none}
+.marker::before{content:"";position:absolute;left:50%;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--signal);transform:translateX(-50%)}
+.hours{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-top:10px;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;box-shadow:inset 0 0 0 1px rgba(11,21,38,.08)}
+@media (max-width:760px){.now-top{grid-template-columns:1fr}.rot{height:2.7em}.rot span{white-space:normal;right:0}.seg span{display:none}.track{height:44px}}
+
 /* section head */
 .shead{padding:0 var(--pad);margin-bottom:clamp(36px,6vh,64px);display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
 .shead h2{font-size:clamp(40px,6vw,96px);letter-spacing:-.045em;line-height:.95;font-weight:800}
@@ -279,6 +315,7 @@ a{color:inherit}
   <a href="#top" class="brand">Doğukan Sansar</a>
   <div class="nav-links">
     <a href="#hakkimda" data-i18n="nav_about">Hakkımda</a>
+    <a href="#simdi" data-i18n="nav_now">Şu an</a>
     <a href="#deneyim" data-i18n="nav_exp">Deneyim</a>
     <a href="#projeler" data-i18n="nav_projects">Projeler</a>
     <a href="#yazilar" data-i18n="nav_writing">CTF ve blog</a>
@@ -320,6 +357,26 @@ a{color:inherit}
     <div class="body"><p id="summary"></p></div>
     <div class="facts" id="facts"></div>
     <span class="avail"><i></i><span data-i18n="avail">Yeni fırsatlara açık</span></span>
+  </div>
+</section>
+
+<section class="now" id="simdi" aria-live="polite">
+  <div class="shead" style="padding:0;margin-bottom:clamp(28px,5vh,48px)"><h2 data-i18n="now_h">Şu an</h2></div>
+  <div class="now-top">
+    <div>
+      <div class="clock" id="clock">--:--</div>
+      <div class="clock-sub"><i></i><span id="clockSub"></span></div>
+    </div>
+    <div class="status">
+      <div class="lbl" id="nowRange"></div>
+      <h3 id="nowTitle"></h3>
+      <div class="rot" id="nowRot"></div>
+    </div>
+  </div>
+  <div class="day">
+    <div class="track" id="track"></div>
+    <div class="hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    <div class="legend" id="legend"></div>
   </div>
 </section>
 
@@ -421,10 +478,10 @@ const STR = {
     scan_touch:"Parmağını gezdir, açıkları bul:",
     f_role:"Rol", f_org:"Şirket", f_since:"Başlangıç", f_lang:"Diller",
     feat:"Öne çıkan", with:"ile", read:"Yazıyı oku", langs:"Diller", found:"açık bulundu",
-    post:"Blog", ctf:"CTF", min:"dk"
+    post:"Blog", ctf:"CTF", min:"dk", tz:"İstanbul saati", next:"Sıradaki"
   },
   en:{
-    nav_about:"About", nav_exp:"Experience", nav_projects:"Projects", nav_writing:"CTF & blog",
+    nav_about:"About", nav_now:"Right now", now_h:"Right now", nav_exp:"Experience", nav_projects:"Projects", nav_writing:"CTF & blog",
     h1a:"I look at", h1b:"your systems", h1c:"before attackers do.",
     hero_sub:"I'm Doğukan Sansar. Since 2024 I've been a junior penetration tester at ForDefence, finding and reporting organisations' security gaps before someone with bad intentions does.",
     scan_label:"Move your cursor to find the flaws:", scan_touch:"Drag your finger to find the flaws:",
@@ -443,7 +500,7 @@ const STR = {
     feat:"Featured", with:"with", read:"Read the post", langs:"Languages", found:"flaws found",
     skills_h:"Skills",
     wr_h:"CTF & blog", wr_p:"My latest posts and CTF write-ups (in Turkish).", all_posts:"All posts",
-    post:"Blog", ctf:"CTF", min:"min",
+    post:"Blog", ctf:"CTF", min:"min", tz:"Istanbul time", next:"Up next",
     c_lead:"Write to me about a test, a project or just a question.", hello:"Say hello.", copied:"Copied", hint:"Click the address to copy it.",
     f_blog:"CTF & blog", top:"Back to top"
   }
@@ -683,13 +740,77 @@ function startMini(cv, label){
   draw();
 }
 
+/* ---------- şu an ---------- */
+const KIND = {
+  tr:{work:"İş", projects:"Projeler", sport:"Spor", road:"Yol", break:"Mola", sleep:"Uyku"},
+  en:{work:"Work", projects:"Projects", sport:"Training", road:"Commute", break:"Break", sleep:"Sleep"}
+};
+const toMin = h => { const [a,b] = h.split(":").map(Number); return a*60 + b; };
+function istNow(){
+  const q = new URLSearchParams(location.search).get("saat");
+  if (q && /^\d{1,2}:\d{2}$/.test(q)) return toMin(q);
+  const parts = new Intl.DateTimeFormat("en-GB", {timeZone: SCHEDULE.timezone, hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).formatToParts(new Date());
+  const h = +parts.find(p => p.type === "hour").value, m = +parts.find(p => p.type === "minute").value;
+  return h*60 + m;
+}
+function blockAt(min){
+  return SCHEDULE.blocks.find(b => {
+    const f = toMin(b.from), t = toMin(b.to);
+    return f < t ? (min >= f && min < t) : (min >= f || min < t);
+  });
+}
+let nowBlock = null, rotI = 0, rotTimer = null;
+function renderDay(){
+  // split blocks that cross midnight so the 24h track starts at 00:00
+  const segs = [];
+  SCHEDULE.blocks.forEach(b => {
+    const f = toMin(b.from), t = toMin(b.to);
+    if (f < t) segs.push({b, f, t}); else { segs.push({b, f:0, t}); segs.push({b, f, t:1440}); }
+  });
+  segs.sort((a,c) => a.f - c.f);
+  $("#track").innerHTML = segs.map(sg => `<div class="seg k-${esc(sg.b.kind)}" data-from="${esc(sg.b.from)}" style="width:${(sg.t-sg.f)/14.4}%" title="${esc(sg.b.from)}–${esc(sg.b.to)} · ${esc(T(sg.b.title))}"><span>${(sg.t-sg.f) >= 90 ? esc(KIND[lang][sg.b.kind] || "") : ""}</span></div>`).join("") + '<div class="marker" id="marker"></div>';
+  const kinds = [...new Set(SCHEDULE.blocks.map(b => b.kind))];
+  $("#legend").innerHTML = kinds.map(k => `<span><i class="k-${k}"></i>${esc(KIND[lang][k] || k)}</span>`).join("");
+}
+function rotate(force){
+  const box = $("#nowRot"), items = nowBlock ? T(nowBlock.items) || [] : [];
+  if (!items.length) { box.innerHTML = ""; return; }
+  const txt = items[rotI % items.length];
+  const old = box.querySelector("span:not(.out)");
+  const el = document.createElement("span"); el.textContent = txt;
+  if (old && !force && !reduce){
+    el.className = "in"; box.appendChild(el);
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.className = ""; old.className = "out"; }));
+    setTimeout(() => old.remove(), 750);
+  } else { box.innerHTML = ""; box.appendChild(el); }
+}
+function tickNow(){
+  const min = istNow();
+  const h = String(Math.floor(min/60)).padStart(2,"0"), m = String(min%60).padStart(2,"0");
+  $("#clock").innerHTML = `${h}<span class="colon">:</span>${m}`;
+  $("#clockSub").textContent = S("tz");
+  $("#marker") && ($("#marker").style.left = (min/14.4) + "%");
+  const b = blockAt(min);
+  if (b !== nowBlock){
+    nowBlock = b; rotI = 0;
+    $$("#track .seg").forEach(s => s.classList.toggle("cur", !!b && s.dataset.from === b.from || (!!b && s.title.startsWith(b.from + "–"))));
+    $("#nowTitle").textContent = b ? T(b.title) : "";
+    $("#nowRange").textContent = b ? `${b.from} – ${b.to}` : "";
+    rotate(true);
+    clearInterval(rotTimer);
+    if (b && (T(b.items) || []).length > 1 && !reduce) rotTimer = setInterval(() => { rotI++; rotate(); }, 2600);
+  }
+}
+function renderNow(){ nowBlock = null; renderDay(); tickNow(); }
+setInterval(tickNow, 15000);
+
 /* ---------- dil ---------- */
 let orbitDone = false;
 function applyLang(l){
   setLang(l);
   $$("[data-i18n]").forEach(el => { const k = el.dataset.i18n; const v = (STR[l] && STR[l][k]) || TR[k]; if (v) el.textContent = v; });
   $$(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
-  renderProfile(); renderTimeline(); renderSkills(); renderSocials(); renderProjects();
+  renderProfile(); renderNow(); renderTimeline(); renderSkills(); renderSocials(); renderProjects();
   splitManifesto(); updateManifesto(); loadPostsList();
 }
 $$(".lang button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
