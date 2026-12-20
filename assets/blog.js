@@ -72,7 +72,7 @@ function mountChrome(onLang) {
   document.documentElement.lang = lang;
   const t = u();
   document.querySelector(".nav").innerHTML = `
-    <a href="index.html" class="brand">Doğukan Sansar</a>
+    <a href="index.html" class="brand"><img src="assets/avatar.jpg" alt="" width="32" height="32">Doğukan Sansar</a>
     <div class="nav-links">
       <a href="index.html#hakkimda">${t.about}</a>
       <a href="index.html#projeler">${t.projects}</a>

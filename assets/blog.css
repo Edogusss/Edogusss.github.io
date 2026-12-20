@@ -16,7 +16,9 @@ a{color:inherit}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);background:rgba(242,244,247,.82);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);transition:transform .5s var(--ease)}
-.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none}
+.brand{font-weight:800;font-size:17px;letter-spacing:-.01em;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;display:block;background:#0254D0;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--mist);transition:transform .5s var(--ease)}
+.brand:hover img{transform:rotate(-8deg) scale(1.06)}
 .nav-links{display:flex;gap:26px;align-items:center;font-size:15px}
 .nav-links a{text-decoration:none;color:var(--ink-2);transition:color .2s}
 .nav-links a:hover,.nav-links a.on{color:var(--ink)}
