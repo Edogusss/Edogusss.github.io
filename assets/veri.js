@@ -6,6 +6,8 @@
    ========================================================================= */
 const PROFILE = {
   name: "Doğukan Sansar",
+  fullName: "Talha Doğukan Sansar",
+  alias: "Edogu",
   role: { tr: "Junior Pentester", en: "Junior Penetration Tester" },
   summary: {
     tr: "Lise öğrencisiyim ve 2 yılı aşkın süredir ForDefence'ta junior pentester olarak çalışıyorum. Sızma testleri ve phishing farkındalık simülasyonları yapıyor, boş zamanlarımda kendi güvenlik ve yapay zekâ araçlarımı geliştiriyorum.",

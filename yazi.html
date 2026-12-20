@@ -6,6 +6,8 @@
 <title>Doğukan Sansar</title>
 <meta property="og:image" content="https://edogu.online/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Talha Doğukan Sansar">
+<meta name="description" id="metaDesc" content="Doğukan Sansar (Edogu) — CTF çözümleri ve siber güvenlik yazıları.">
 <meta name="theme-color" content="#F2F4F7">
 <link rel="icon" href="assets/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,6 +99,10 @@ function render() {
     return;
   }
   document.title = `${meta.baslik || slug} — Doğukan Sansar`;
+  if (meta.ozet) $("metaDesc").setAttribute("content", meta.ozet);
+  let cl = document.querySelector('link[rel="canonical"]');
+  if (!cl){ cl = document.createElement("link"); cl.rel = "canonical"; document.head.appendChild(cl); }
+  cl.href = "https://edogu.online/yazi.html?y=" + encodeURIComponent(slug);
   const tags = meta.etiketler || [];
   const isCtf = meta.tur === "ctf";
   const box = isCtf ? [[t.platform, meta.platform], [t.category, meta.kategori], [t.difficulty, meta.zorluk], [t.date, fmtDate(meta.tarih)]]

@@ -68,4 +68,18 @@ if (require.main === module) {
   fs.writeFileSync(path.join(DIR, "liste.json"), JSON.stringify(posts, null, 2) + "\n");
   warnings.forEach((w) => console.warn("⚠ " + w));
   console.log(`✓ ${posts.length} yazı listelendi → yazilar/liste.json`);
+
+  // Google için site haritası: ana sayfa, blog listesi ve her yazı
+  const SITE = "https://edogu.online";
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = [
+    { loc: `${SITE}/`, lastmod: today, pr: "1.0" },
+    { loc: `${SITE}/yazilar.html`, lastmod: posts[0]?.tarih || today, pr: "0.8" },
+    ...posts.map((p) => ({ loc: `${SITE}/yazi.html?y=${encodeURIComponent(p.slug)}`, lastmod: p.tarih || today, pr: "0.6" })),
+  ];
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    urls.map((u) => `  <url><loc>${u.loc.replace(/&/g, "&amp;")}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.pr}</priority></url>`).join("\n") +
+    `\n</urlset>\n`;
+  fs.writeFileSync(path.join(__dirname, "..", "sitemap.xml"), xml);
+  console.log(`✓ site haritası → sitemap.xml (${urls.length} adres)`);
 }
