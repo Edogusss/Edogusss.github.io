@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReconSuite — tarayıcıdan çıkmadan keşiften rapora</title>
+<meta name="description" content="ReconSuite; bug bounty ve izinli sızma testlerinde keşiften rapora kadar yardımcı olan bir Chrome eklentisi. Aktif testler yalnızca kapsam listesindeki hedeflerde ve açık onayla çalışır. Doğukan Sansar ve Mert Ergün tarafından geliştiriliyor.">
+<meta name="author" content="Talha Doğukan Sansar, Mert Ergün">
+<link rel="canonical" href="https://reconsuite.edogu.online/">
+<meta property="og:title" content="ReconSuite — keşiften rapora, tarayıcıdan çıkmadan">
+<meta property="og:description" content="Bug bounty ve sızma testi için Chrome eklentisi. Yalnızca yetkili hedefte, yalnızca izinle.">
+<meta property="og:url" content="https://reconsuite.edogu.online/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E1A2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1A2B'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23F2A93B' stroke-width='5'/%3E%3Cpath d='M38 38l13 13' stroke='%23F2A93B' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json" nonce="__NONCE__">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ReconSuite","applicationCategory":"SecurityApplication","operatingSystem":"Chrome","softwareVersion":"0.11","inLanguage":"tr","url":"https://reconsuite.edogu.online/","description":"Bug bounty ve izinli sızma testlerinde keşiften rapora kadar yardımcı olan Chrome eklentisi.","author":[{"@type":"Person","name":"Doğukan Sansar","alternateName":["Talha Doğukan Sansar","Edogu"],"url":"https://edogu.online/"},{"@type":"Person","name":"Mert Ergün","url":"https://github.com/Mert305"}]}</script>
+<style nonce="__NONCE__">
+:root{
+  --bg:#EEF1F4; --bg-2:#E3E8ED; --ink:#0E1A2B; --ink-2:#4A5668; --line:#CCD4DD;
+  --amber:#F2A93B; --amber-d:#B86E00; --teal:#0F766E; --red:#C8352E; --panel:#0E1A2B; --panel-2:#16263D; --pline:#2A3B55;
+  --pad:clamp(20px,5vw,72px); --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--amber-d);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px var(--pad);transition:background .3s}
+nav.solid{background:rgba(238,241,244,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.brand svg{width:28px;height:28px}
+.nav-r{display:flex;align-items:center;gap:22px;font-size:15px}
+.nav-r a{text-decoration:none;color:var(--ink-2)}
+.nav-r a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{font:inherit;font-size:13px;font-weight:600;background:none;border:0;color:var(--ink-2);padding:5px 11px;cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff}
+@media (max-width:720px){.nav-r a{display:none}}
+
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,5vw,72px);padding:118px var(--pad) 72px;max-width:var(--max);margin:0 auto}
+.ver{display:inline-block;font-size:13px;color:var(--ink-2);border:1px solid var(--line);border-radius:6px;padding:3px 10px;margin-bottom:26px}
+.hero h1{font-size:clamp(42px,5.6vw,84px);line-height:.98;letter-spacing:-.04em;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--amber) 62%,var(--amber) 92%,transparent 92%)}
+.hero p.lead{margin-top:26px;font-size:clamp(18px,1.6vw,20px);color:var(--ink-2);max-width:38ch}
+.cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:600;font-size:16px;border-radius:8px;padding:13px 22px;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#1D3150}
+.btn.ghost{border-color:var(--line);background:#fff}
+.btn.ghost:hover{border-color:var(--ink-2)}
+.byline{margin-top:28px;font-size:15px;color:var(--ink-2)}
+.byline a{color:var(--ink);font-weight:600}
+
+/* extension mock */
+.ext{justify-self:center;width:100%;max-width:460px;background:var(--panel);color:#E6ECF4;border-radius:14px;box-shadow:0 30px 60px -30px rgba(14,26,43,.55);overflow:hidden;font-size:14px}
+.ext-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--pline)}
+.ext-top b{display:flex;align-items:center;gap:8px;font-size:14px}
+.ext-top b svg{width:18px;height:18px}
+.ext-top span{color:#8A9BB4;font-size:12px}
+.target{display:flex;gap:8px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--pline)}
+.target .url{flex:1;background:var(--panel-2);border:1px solid var(--pline);border-radius:6px;padding:7px 10px;color:#CFE0F5;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scope{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:#B7C5D8;user-select:none}
+.scope input{appearance:none;width:34px;height:20px;border-radius:999px;background:#33445E;position:relative;cursor:pointer;transition:background .2s;flex:none}
+.scope input::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
+.scope input:checked{background:var(--teal)}
+.scope input:checked::after{transform:translateX(14px)}
+.runrow{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--pline)}
+.run{flex:1;font:inherit;font-weight:600;font-size:14px;border:0;border-radius:6px;padding:9px;background:var(--amber);color:var(--ink);cursor:pointer}
+.run[disabled]{opacity:.6;cursor:default}
+.bar{height:3px;background:var(--pline)}
+.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .3s}
+.finds{list-style:none;height:318px;overflow:hidden;padding:6px 0}
+.finds li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;padding:8px 16px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.finds li.in{opacity:1;transform:none}
+.finds li p{color:#E6ECF4;font-size:13.5px;line-height:1.4}
+.finds li p small{display:block;color:#8A9BB4;font-size:12px}
+.ev{font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px;white-space:nowrap}
+.ev.a{background:#12433F;color:#6EE0CF}
+.ev.c{background:#4A3410;color:#F7C873}
+.ev.o{background:#24324A;color:#A9C1E6}
+.ev.p{background:#2A2F3A;color:#B5BDC9}
+.ev.x{background:#4A1D1B;color:#FF9E96}
+.ext-foot{padding:10px 16px;border-top:1px solid var(--pline);color:#8A9BB4;font-size:12px;display:flex;justify-content:space-between}
+@media (max-width:920px){.hero{grid-template-columns:1fr;padding-top:104px}}
+
+section{padding:clamp(80px,11vw,140px) 0}
+.kicker{font-size:15px;color:var(--amber-d);font-weight:600;margin-bottom:12px}
+h2{font-size:clamp(34px,4.8vw,62px);line-height:1.02;letter-spacing:-.035em;font-weight:700;max-width:18ch}
+.sub{color:var(--ink-2);font-size:19px;max-width:54ch;margin-top:18px}
+
+/* features as a spec table */
+.spec{margin-top:52px;border-top:2px solid var(--ink)}
+.spec .r{display:grid;grid-template-columns:240px 1fr;gap:28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.spec h3{font-size:19px;letter-spacing:-.01em}
+.spec p{color:var(--ink-2)}
+.spec code{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:var(--bg-2);padding:1px 6px;border-radius:4px;color:var(--ink)}
+@media (max-width:760px){.spec .r{grid-template-columns:1fr;gap:6px}}
+
+/* limits: dark band */
+.dark{background:var(--panel);color:#E6ECF4}
+.dark .kicker{color:var(--amber)}
+.dark .sub{color:#A9B8CC}
+.gates{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--pline)}
+.gate{padding:28px 28px 8px 0;border-right:1px solid var(--pline)}
+.gate:last-child{border-right:0}
+.gate+.gate{padding-left:28px}
+.gate h3{font-size:20px;margin-bottom:8px}
+.gate p{color:#A9B8CC}
+@media (max-width:820px){.gates{grid-template-columns:1fr}.gate{border-right:0;border-bottom:1px solid var(--pline);padding:24px 0}.gate+.gate{padding-left:0}}
+.legend{margin-top:64px}
+.legend h3{font-size:20px;margin-bottom:6px}
+.legend > p{color:#A9B8CC;max-width:60ch}
+.legend ul{list-style:none;margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px}
+.legend li{display:flex;gap:14px;align-items:baseline}
+.legend li span:last-child{color:#C7D3E3;font-size:15px}
+@media (max-width:760px){.legend ul{grid-template-columns:1fr}}
+
+.build{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.build ul{list-style:none;margin-top:8px}
+.build li{padding:16px 0;border-top:1px solid var(--line);color:var(--ink-2)}
+.build li strong{color:var(--ink);display:block}
+@media (max-width:820px){.build{grid-template-columns:1fr}}
+
+.team{display:flex;gap:16px;flex-wrap:wrap;margin-top:28px}
+.person{flex:1 1 260px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:22px 24px;text-decoration:none;display:block}
+.person:hover{border-color:var(--ink-2)}
+.person strong{display:block;font-size:19px}
+.person span{color:var(--ink-2);font-size:15px}
+
+footer{padding:40px var(--pad) 56px;color:var(--ink-2);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:var(--max);margin:0 auto;border-top:1px solid var(--line)}
+footer a{color:var(--ink)}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+section.pt0{padding-top:0}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.finds li{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="brand" href="#top" aria-label="ReconSuite">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0E1A2B"/><circle cx="28" cy="28" r="13" fill="none" stroke="#F2A93B" stroke-width="5"/><path d="M38 38l13 13" stroke="#F2A93B" stroke-width="6" stroke-linecap="round"/></svg>
+    ReconSuite
+  </a>
+  <div class="nav-r">
+    <a href="#ozellikler" data-t="n1">Ne yapar</a>
+    <a href="#sinirlar" data-t="n2">Sınırlar</a>
+    <a href="#ekip" data-t="n3">Ekip</a>
+    <div class="lang" role="group" aria-label="Dil"><button type="button" data-l="tr" class="on">TR</button><button type="button" data-l="en">EN</button></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <span class="ver mono" data-t="ver">Chrome eklentisi · v0.11</span>
+    <h1><span data-t="h1a">Keşiften rapora,</span> <em data-t="h1b">tarayıcıdan çıkmadan.</em></h1>
+    <p class="lead" data-t="lead">Bug bounty ve izinli sızma testlerinde açık sayfayı inceleyen, keşfi yapan ve bulguları rapora döken bir Chrome eklentisi.</p>
+    <div class="cta">
+      <a class="btn primary" href="#ozellikler" data-t="c1">Neler yaptığına bak</a>
+      <a class="btn ghost" href="https://edogu.online/#iletisim" data-t="c2">Haber ver, yayınlanınca yazayım</a>
+    </div>
+    <p class="byline" data-t="by"><a href="https://edogu.online/">Doğukan Sansar</a> ve <a href="https://github.com/Mert305">Mert Ergün</a> geliştiriyor.</p>
+  </div>
+
+  <div class="ext" aria-label="Eklentinin temsili görünümü">
+    <div class="ext-top"><b><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="13" fill="none" stroke="#F2A93B" stroke-width="6"/><path d="M38 38l13 13" stroke="#F2A93B" stroke-width="7" stroke-linecap="round"/></svg>ReconSuite</b><span class="mono">v0.11</span></div>
+    <div class="target">
+      <div class="url mono">https://ornek-hedef.test/</div>
+      <label class="scope"><input type="checkbox" id="scope" checked><span data-t="scope">Kapsamda</span></label>
+    </div>
+    <div class="runrow"><button class="run" type="button" id="run" data-t="run">Denetimi başlat</button></div>
+    <div class="bar"><i id="bar"></i></div>
+    <ul class="finds" id="finds" aria-live="polite"></ul>
+    <div class="ext-foot"><span id="status" data-t="idle">Hazır</span><span class="mono" id="count">0</span></div>
+  </div>
+</header>
+
+<section id="ozellikler">
+  <div class="wrap">
+    <p class="kicker rv" data-t="k1">Ne yapar</p>
+    <h2 class="rv" data-t="s1">Bir hedefe bakarken gereken küçük işler, tek yerde.</h2>
+    <p class="sub rv" data-t="s1p">Ayrı araçlar arasında gezinmek yerine açık sayfadan başlayıp rapora kadar tarayıcıda kalırsın.</p>
+    <div class="spec">
+      <div class="r rv"><h3 data-t="f1h">Tek tıkla denetim</h3><p data-t="f1p">Açık sayfayı, başlıklarını, <code>robots.txt</code> ve <code>sitemap</code>'i, kullandığı JavaScript dosyalarını ve bağlantılı sayfaları sırayla inceler; bulguları tek rapora toplar.</p></div>
+      <div class="r rv"><h3 data-t="f2h">Pasif tarama</h3><p data-t="f2p">Yansıyan parametreler, açık yönlendirme adayları, eksik güvenlik başlıkları (CSP, HSTS, X-Frame-Options), HTTP üzerinden giden parolalar, JavaScript'te unutulmuş API anahtarları ve sırlar.</p></div>
+      <div class="r rv"><h3 data-t="f3h">Keşif</h3><p data-t="f3p">Wayback'ten geçmiş URL'ler, sertifika şeffaflığından (crt.sh) subdomain listesi, JS dosyalarından endpoint ve sır çıkarımı.</p></div>
+      <div class="r rv"><h3 data-t="f4h">Teknoloji parmak izi</h3><p data-t="f4p">Sayfanın hangi teknolojilerle kurulduğunu çıkarır, güvenlik başlıklarını denetler.</p></div>
+      <div class="r rv"><h3 data-t="f5h">WordPress derin taraması</h3><p data-t="f5p">WordPress tespit edilirse sürüm, eklenti ve tema envanterini çıkarıp bilinen açıklarla eşleştirir.</p></div>
+      <div class="r rv"><h3 data-t="f6h">Yardımcı araçlar</h3><p data-t="f6p">Base64, URL ve JWT çözme; cookie ve tarayıcı deposu (localStorage, IndexedDB) incelemesi; Burp/ZAP proxy'sine tek tıkla yönlendirme; canlı WebSocket izleme.</p></div>
+      <div class="r rv"><h3 data-t="f7h">Rapor</h3><p data-t="f7p">Bulguları JSON ve Markdown olarak dışa aktarır; kaydetmeden önce URL'lerdeki ve metinlerdeki sırları ve kişisel bilgileri maskeler.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="sinirlar">
+  <div class="wrap">
+    <p class="kicker rv" data-t="k2">Sınırlar</p>
+    <h2 class="rv" data-t="s2">Yalnızca yetkili hedefte, yalnızca izinle.</h2>
+    <p class="sub rv" data-t="s2p">Böyle bir araç kötüye kullanılmaya açık. Bu yüzden tasarımın merkezinde sınırlar var; yukarıdaki örnekte “Kapsamda” anahtarını kapatıp denetimi yeniden başlatırsan farkı görürsün.</p>
+    <div class="gates">
+      <div class="gate rv"><h3 data-t="g1h">Kapsam listesi</h3><p data-t="g1p">Payload gönderen hiçbir modül, hedef açıkça kapsam listesinde olmadan çalışmaz.</p></div>
+      <div class="gate rv"><h3 data-t="g2h">Ayrı aktif test onayı</h3><p data-t="g2p">Kapsamda olsa bile ayrıca “aktif test onayı” verilmesi gerekir. Genel anahtar kapalıyken de bu iki şart aranır.</p></div>
+      <div class="gate rv"><h3 data-t="g3h">Ölçülü davranış</h3><p data-t="g3p">Otomatik keşif aynı origin ile sınırlıdır; istek sayısı, süre ve yanıt boyutu için bütçeler vardır. İstekler çerez göndermez, yönlendirmeleri izlemez.</p></div>
+    </div>
+    <div class="legend rv">
+      <h3 data-t="lgh">Her bulgunun bir kanıt etiketi var</h3>
+      <p data-t="lgp">“Denetim tamamlandı” hedefin güvenli olduğu anlamına gelmez. Rapor, otomatik akışın yetki ve iş mantığı gibi alanları kapsamadığını açıkça söyler.</p>
+      <ul>
+        <li><span class="ev a mono" data-t="e1">aktif doğrulandı</span><span data-t="e1p">Kontrollü bir testle doğrulandı.</span></li>
+        <li><span class="ev c mono" data-t="e2">sürüm-CVE eşleşmesi</span><span data-t="e2p">Tespit edilen sürüm bilinen bir açıkla eşleşiyor.</span></li>
+        <li><span class="ev o mono" data-t="e3">kanıt gözlendi</span><span data-t="e3p">Yanıtta somut bir iz görüldü.</span></li>
+        <li><span class="ev p mono" data-t="e4">pasif sinyal</span><span data-t="e4p">Bakmaya değer bir ipucu; tek başına bulgu değil.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap build">
+    <div>
+      <p class="kicker rv" data-t="k3">Nasıl yapıldı</p>
+      <h2 class="rv" data-t="s3">Bağımlılığı olmayan, sade bir eklenti.</h2>
+    </div>
+    <ul>
+      <li class="rv"><strong data-t="b1h">Manifest V3, sade JavaScript</strong><span data-t="b1p">Arayüz HTML ve CSS; dışarıya bağımlılık yok.</span></li>
+      <li class="rv"><strong data-t="b2h">Ortak kütüphaneler</strong><span data-t="b2p">Sır tarama, parmak izi ve rapor üretimi hem içerik betiğinde hem arka plan servisinde aynı mantıkla çalışır.</span></li>
+      <li class="rv"><strong data-t="b3h">Gerçek hedefe dokunmayan testler</strong><span data-t="b3p">Testler sahte Chrome API'leri ve yerel örnek verilerle çalışır; gerçek hedeflere hiç istek göndermez.</span></li>
+      <li class="rv"><strong data-t="b4h">Sırada</strong><span data-t="b4p">Eski aktif modüllere ortak iptal, süre ve boyut bütçesi; daha az yanlış pozitif; mağaza sürümü için son rötuşlar.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="ekip" class="pt0">
+  <div class="wrap">
+    <p class="kicker rv" data-t="k4">Ekip</p>
+    <h2 class="rv" data-t="s4">İki kişilik bir proje.</h2>
+    <p class="sub rv" data-t="s4p">Depo şimdilik gizli. Mağaza sürümü hazır olduğunda haber almak ya da bir şey sormak istersen yaz.</p>
+    <div class="team">
+      <a class="person rv" href="https://edogu.online/"><strong>Doğukan Sansar</strong><span>edogu.online</span></a>
+      <a class="person rv" href="https://github.com/Mert305"><strong>Mert Ergün</strong><span>github.com/Mert305</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span data-t="foot">ReconSuite yalnızca izinli testler içindir.</span>
+  <a href="https://edogu.online/yazi.html?y=reconsuite" data-t="blog">ReconSuite'i nasıl yaptık?</a>
+</footer>
+
+<script nonce="__NONCE__">
+(() => {
+const I18N = { en: {
+  n1:"What it does", n2:"Limits", n3:"Team", ver:"Chrome extension · v0.11",
+  h1a:"From recon to report,", h1b:"without leaving the browser.",
+  lead:"A Chrome extension for bug bounty and authorised penetration tests: it inspects the open page, does the recon and turns findings into a report.",
+  c1:"See what it does", c2:"Ask to hear when it's out",
+  by:'Built by <a href="https://edogu.online/">Doğukan Sansar</a> and <a href="https://github.com/Mert305">Mert Ergün</a>.',
+  scope:"In scope", run:"Start audit", idle:"Ready",
+  k1:"What it does", s1:"The small jobs you need while looking at a target, in one place.",
+  s1p:"Instead of jumping between tools, you start from the open page and stay in the browser all the way to the report.",
+  f1h:"One-click audit", f1p:"Walks through the open page, its headers, <code>robots.txt</code> and <code>sitemap</code>, its JavaScript files and linked pages, and collects the findings into one report.",
+  f2h:"Passive scanning", f2p:"Reflected parameters, open redirect candidates, missing security headers (CSP, HSTS, X-Frame-Options), passwords sent over HTTP, API keys and secrets left in JavaScript.",
+  f3h:"Recon", f3p:"Historical URLs from Wayback, subdomains from certificate transparency (crt.sh), endpoints and secrets pulled from JS files.",
+  f4h:"Technology fingerprinting", f4p:"Works out what the page is built with and checks its security headers.",
+  f5h:"WordPress deep scan", f5p:"When WordPress is detected, it inventories the version, plugins and themes and matches them against known vulnerabilities.",
+  f6h:"Helper tools", f6p:"Base64, URL and JWT decoding; cookie and browser storage (localStorage, IndexedDB) inspection; one-click routing to a Burp/ZAP proxy; live WebSocket monitoring.",
+  f7h:"Reporting", f7p:"Exports findings as JSON and Markdown, masking secrets and personal data in URLs and text before saving.",
+  k2:"Limits", s2:"Only on authorised targets, only with consent.",
+  s2p:"A tool like this is open to misuse, so limits sit at the centre of the design. Switch off “In scope” in the example above and run the audit again to see the difference.",
+  g1h:"Scope list", g1p:"No module that sends payloads runs unless the target is explicitly on the scope list.",
+  g2h:"Separate active-test consent", g2p:"Even in scope, a separate “active test consent” is required. Both conditions are checked even when the global switch is off.",
+  g3h:"Measured behaviour", g3p:"Automatic recon stays on the same origin, with budgets for request count, time and response size. Requests send no cookies and don't follow redirects.",
+  lgh:"Every finding carries an evidence label", lgp:"“Audit complete” doesn't mean the target is safe. The report says plainly that the automated run doesn't cover areas like authorisation and business logic.",
+  e1:"actively verified", e1p:"Confirmed with a controlled test.", e2:"version–CVE match", e2p:"The detected version matches a known vulnerability.",
+  e3:"evidence observed", e3p:"A concrete trace was seen in the response.", e4:"passive signal", e4p:"A lead worth checking; not a finding on its own.",
+  k3:"How it's built", s3:"A plain extension with no dependencies.",
+  b1h:"Manifest V3, plain JavaScript", b1p:"HTML and CSS interface; no outside dependencies.",
+  b2h:"Shared libraries", b2p:"Secret scanning, fingerprinting and report generation use the same logic in the content script and the background service.",
+  b3h:"Tests that never touch real targets", b3p:"Tests run against fake Chrome APIs and local sample data, sending no requests to real targets.",
+  b4h:"Next", b4p:"A shared cancel, time and size budget for older active modules; fewer false positives; final touches for the store release.",
+  k4:"Team", s4:"A two-person project.", s4p:"The repository is private for now. Write if you'd like to hear when the store release is ready, or have a question.",
+  foot:"ReconSuite is for authorised testing only.", blog:"How we built ReconSuite"
+}};
+const RUN = {
+  tr: { scan:"Taranıyor…", done:"Tamamlandı — bu, hedefin güvenli olduğu anlamına gelmez", ready:"Hazır",
+    inScope:[["Eksik güvenlik başlığı","Content-Security-Policy yok","o","kanıt gözlendi"],
+      ["JS içinde API anahtarı","app.min.js · maskelendi","o","kanıt gözlendi"],
+      ["WordPress 6.1 · eklenti envanteri","3 eklenti, 1 sürüm eşleşti","c","sürüm-CVE eşleşmesi"],
+      ["Yansıyan parametre","?q= yanıtta değiştirilmeden dönüyor","p","pasif sinyal"],
+      ["Açık yönlendirme","?next= dış adrese gidiyor","a","aktif doğrulandı"],
+      ["12 subdomain (crt.sh)","aynı origin dışı, yalnızca listelendi","p","pasif sinyal"]],
+    outScope:[["Eksik güvenlik başlığı","Content-Security-Policy yok","o","kanıt gözlendi"],
+      ["JS içinde API anahtarı","app.min.js · maskelendi","o","kanıt gözlendi"],
+      ["Yansıyan parametre","?q= yanıtta değiştirilmeden dönüyor","p","pasif sinyal"],
+      ["Aktif testler atlandı","hedef kapsam listesinde değil","x","engellendi"]] },
+  en: { scan:"Scanning…", done:"Done — this doesn't mean the target is safe", ready:"Ready",
+    inScope:[["Missing security header","No Content-Security-Policy","o","evidence observed"],
+      ["API key in JS","app.min.js · masked","o","evidence observed"],
+      ["WordPress 6.1 · plugin inventory","3 plugins, 1 version match","c","version–CVE match"],
+      ["Reflected parameter","?q= returned unchanged","p","passive signal"],
+      ["Open redirect","?next= goes to an outside address","a","actively verified"],
+      ["12 subdomains (crt.sh)","off-origin, listed only","p","passive signal"]],
+    outScope:[["Missing security header","No Content-Security-Policy","o","evidence observed"],
+      ["API key in JS","app.min.js · masked","o","evidence observed"],
+      ["Reflected parameter","?q= returned unchanged","p","passive signal"],
+      ["Active tests skipped","target is not on the scope list","x","blocked"]] }
+};
+const TR = {}; document.querySelectorAll("[data-t]").forEach(el => TR[el.dataset.t] = el.innerHTML);
+let lang = "tr"; try { if (localStorage.getItem("rs-lang") === "en") lang = "en"; } catch(e) {}
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setLang(l){
+  lang = l; document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach(el => { const k = el.dataset.t; el.innerHTML = l === "en" ? (I18N.en[k] ?? TR[k]) : TR[k]; });
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === l));
+  try { localStorage.setItem("rs-lang", l); } catch(e) {}
+  reset();
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 24), {passive:true});
+
+const finds = document.getElementById("finds"), bar = document.getElementById("bar"), run = document.getElementById("run"),
+      status = document.getElementById("status"), count = document.getElementById("count"), scope = document.getElementById("scope");
+let timers = [];
+function reset(){ timers.forEach(clearTimeout); timers = []; finds.innerHTML = ""; bar.style.width = "0"; count.textContent = "0"; run.disabled = false; status.textContent = RUN[lang].ready; }
+function audit(){
+  reset(); run.disabled = true; status.textContent = RUN[lang].scan;
+  const list = scope.checked ? RUN[lang].inScope : RUN[lang].outScope;
+  list.forEach(([t, d, cls, ev], i) => {
+    timers.push(setTimeout(() => {
+      const li = document.createElement("li");
+      const p = document.createElement("p"); p.textContent = t; const s = document.createElement("small"); s.textContent = d; p.appendChild(s);
+      const tag = document.createElement("span"); tag.className = "ev mono " + cls; tag.textContent = ev;
+      li.append(p, tag); finds.appendChild(li); requestAnimationFrame(() => li.classList.add("in"));
+      bar.style.width = Math.round((i+1)/list.length*100) + "%"; count.textContent = String(i+1);
+      if (i === list.length - 1){ status.textContent = RUN[lang].done; run.disabled = false; }
+    }, reduce ? 0 : 500 + i*650));
+  });
+}
+run.addEventListener("click", audit);
+scope.addEventListener("change", reset);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+if (lang === "en") setLang("en");
+timers.push(setTimeout(audit, reduce ? 0 : 900));
+})();
+</script>
+</body>
+</html>
