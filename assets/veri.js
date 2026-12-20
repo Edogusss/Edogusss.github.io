@@ -17,7 +17,7 @@ const PROFILE = {
     { label: "LinkedIn", url: "https://www.linkedin.com/in/do%C4%9Fukan-sansar-b55b90273" },
   ],
   languages: { tr: "Türkçe (ana dil) · İngilizce (C1) · Almanca (B2)", en: "Turkish (native) · English (C1) · German (B2)" },
-  cvPdf: "",   // örn. "cv.pdf"
+  cvPdf: { tr: "assets/cv/Dogukan-Sansar-CV-TR.pdf", en: "assets/cv/Dogukan-Sansar-CV-EN.pdf" },
 };
 
 const ITEMS = [
@@ -52,8 +52,8 @@ const ITEMS = [
             en: "A self-hosted AI assistant that talks over WhatsApp and Telegram, wakes up by voice and recognises me by my voice. It brings calendar, mail, reminders and meeting notes together." },
     links: ["me", "python", "fastapi", "nextjs", "ts", "docker", "postgres", "redis", "llm", "voice"], url: "yazi.html?y=orbit" },
   { id: "site", type: "project", year: 2026.97, title: { tr: "Bu site", en: "This site" },
-    desc: { tr: "Şu an gezdiğin site: imleçle açık aranan bir açılış, kaydırdıkça dolan metinler, her projeye özel hareketli sahneler ve Markdown dosyalarından kendiliğinden oluşan bir CTF ve blog bölümü.",
-            en: "The site you're on: an opening where you hunt for flaws with your cursor, text that fills as you scroll, an animated scene for every project and a CTF and blog section built automatically from Markdown files." },
+    desc: { tr: "Şu an gezdiğin site: imleçle açık aranan bir açılış, saatime göre değişen bir \"Şu an\" bölümü, her projeye özel hareketli sahneler, ~ tuşuyla açılan gizli bir terminal ve Markdown dosyalarından kendiliğinden oluşan bir CTF ve blog bölümü.",
+            en: "The site you're on: an opening where you hunt for flaws with your cursor, a \"right now\" section that follows my day, an animated scene for every project, a hidden terminal behind the ~ key and a CTF and blog section built automatically from Markdown files." },
     links: ["me", "js"], url: "yazi.html?y=bu-site" },
   { id: "reconsuite", type: "project", year: 2026.72, title: "ReconSuite",
     with: { name: "Mert Ergün", url: "https://github.com/Mert305" },
@@ -115,7 +115,22 @@ const SCHEDULE = {
         tr: ["Orbit'e yeni bir özellik", "ReconSuite'e yeni modül", "XSS Akademi'ye yeni seviye", "Yeni bir CTF makinesi", "Bir blog yazısı", "Test labında yeni senaryo"],
         en: ["A new feature for Orbit", "A new module for ReconSuite", "A new level for XSS Academy", "A new CTF machine", "A blog post", "A new scenario in the test lab"] } },
   ],
+  /* Hafta sonu (cumartesi-pazar) için ayrı program istersen "weekend" içine aynı biçimde blocks yaz.
+     Boş bırakırsan hafta sonu da yukarıdaki program gösterilir. Örnek:
+     weekend: [ { from: "10:00", to: "14:00", kind: "projects", title: {...}, items: {...} }, ... ] */
+  weekend: [],
 };
+
+/* ---- CTF profilleri: doldurunca "CTF ve blog" bölümünün başında sayaç bandı olarak görünür. Boşsa görünmez.
+   Örnek: { platform: "HackTheBox", url: "https://app.hackthebox.com/profile/12345", rank: "Hacker", solved: 25, label: { tr: "makine", en: "machines" } } */
+const CTF_PROFILES = [
+];
+
+/* ---- Sertifikalar ve eğitimler: doldurunca "Deneyim ve eğitim" bölümünün altında görünür. Boşsa görünmez.
+   status: "done" (alındı) ya da "preparing" (hazırlanıyor)
+   Örnek: { title: "eJPT", org: "INE", year: 2026, status: "done", url: "https://..." } */
+const CERTS = [
+];
 
 /* ---- Ortak yardımcılar ---- */
 let lang = null;

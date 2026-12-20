@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Doğukan Sansar</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2F4F7">
+<link rel="icon" href="/assets/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F4F7;--ink:#0B1526;--ink-2:#4A566B;--mist:#C4CCD8;--blue:#3346FF;--signal:#FF3D71;--ok:#16B364;--pad:clamp(20px,5vw,72px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden;height:100svh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+canvas{position:fixed;inset:0;width:100%;height:100%;cursor:crosshair}
+.nav{position:fixed;top:0;left:0;right:0;padding:18px var(--pad);z-index:2}
+.brand{font-weight:800;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#0254D0;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--mist)}
+.copy{position:fixed;left:var(--pad);right:var(--pad);bottom:clamp(40px,10vh,110px);pointer-events:none;z-index:2}
+.code{font-size:clamp(110px,22vw,320px);font-weight:900;letter-spacing:-.07em;line-height:.8;color:var(--ink)}
+.code span{color:var(--signal)}
+h1{font-size:clamp(28px,3.6vw,52px);letter-spacing:-.04em;line-height:1.05;font-weight:800;margin-top:18px;max-width:20ch}
+p{color:var(--ink-2);font-size:clamp(16px,1.4vw,19px);margin-top:14px;max-width:44ch}
+.count{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;pointer-events:auto}
+.actions a{text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;border:1px solid var(--ink);transition:background .3s,color .3s}
+.actions a.main{background:var(--ink);color:var(--paper)}
+.actions a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.path{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-2);margin-top:22px;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-hidden="true"></canvas>
+<nav class="nav"><a class="brand" href="/"><img src="/assets/avatar.jpg" alt="" width="32" height="32">Doğukan Sansar</a></nav>
+<main class="copy">
+  <div class="code" aria-hidden="true">4<span>0</span>4</div>
+  <h1 id="t">Bu sayfayı bulamadım.</h1>
+  <p><span id="s">Ama bu ekranda gizlenmiş açıklar var. İmleci gezdir:</span> <span class="count"><span id="f">0</span>/<span id="n">5</span></span></p>
+  <div class="actions"><a class="main" href="/" id="home">Ana sayfaya dön</a><a href="/yazilar.html" id="blog">CTF ve blog</a></div>
+  <div class="path" id="path"></div>
+</main>
+<script>
+{
+let lang = "tr";
+try { lang = localStorage.getItem("lang") || ((navigator.language || "tr").toLowerCase().startsWith("en") ? "en" : "tr"); } catch (e) {}
+const coarse = matchMedia("(pointer:coarse)").matches, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const L = {
+  tr:{t:"Bu sayfayı bulamadım.", s:coarse ? "Ama bu ekranda gizlenmiş açıklar var. Parmağını gezdir:" : "Ama bu ekranda gizlenmiş açıklar var. İmleci gezdir:", done:"Hepsini buldun. Artık ana sayfaya dönebilirsin.", home:"Ana sayfaya dön", blog:"CTF ve blog"},
+  en:{t:"I couldn't find this page.", s:coarse ? "But there are flaws hidden on this screen. Drag your finger:" : "But there are flaws hidden on this screen. Move your cursor:", done:"You found them all. Time to head home.", home:"Back to home", blog:"CTF & blog"}
+}[lang];
+document.documentElement.lang = lang;
+document.title = "404 — Doğukan Sansar";
+document.getElementById("t").textContent = L.t;
+document.getElementById("s").textContent = L.s;
+document.getElementById("home").textContent = L.home;
+document.getElementById("blog").textContent = L.blog;
+document.getElementById("path").textContent = "GET " + location.pathname + " → 404";
+
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+let W, H, dots = [], found = 0;
+const GAP = 26, R = 150, N = 5, mouse = {x:-999, y:-999, on:false, t:0}, auto = {t:Math.random()*9};
+function build(){
+  const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  dots = []; found = 0; document.getElementById("f").textContent = 0;
+  for (let y = GAP/2; y < H; y += GAP) for (let x = GAP/2; x < W; x += GAP) dots.push({ox:x, oy:y, x, y, s:0, v:false, f:false, r:0});
+  const pool = dots.filter(d => d.oy < H*.5 && d.ox > W*.08 && d.ox < W*.92), v = [];
+  let g = 0;
+  while (v.length < N && pool.length && g++ < 4000){ const d = pool.splice(Math.random()*pool.length|0,1)[0]; if (v.every(o => Math.hypot(o.ox-d.ox,o.oy-d.oy) > GAP*6)){ d.v = true; v.push(d); } }
+  document.getElementById("n").textContent = v.length;
+}
+function frame(t){
+  ctx.clearRect(0,0,W,H);
+  let mx = mouse.x, my = mouse.y;
+  if (!mouse.on || t - mouse.t > 4000){ auto.t += .004; mx = W*(.5+.36*Math.sin(auto.t*1.3)); my = H*(.3+.18*Math.sin(auto.t*2.1+1)); }
+  for (const d of dots){
+    const dx = d.ox-mx, dy = d.oy-my, dist = Math.hypot(dx,dy), k = Math.max(0,1-dist/R), e = k*k*(3-2*k);
+    d.s += (e-d.s)*.18; const p = d.s*14; d.x = d.ox+(dist?dx/dist:0)*p; d.y = d.oy+(dist?dy/dist:0)*p;
+    if (d.v && !d.f && dist < 46 && mouse.on){ d.f = true; d.r = 1; found++; document.getElementById("f").textContent = found; if (found === N) document.getElementById("s").textContent = L.done; }
+    if (d.f){
+      ctx.fillStyle = "#FF3D71"; ctx.beginPath(); ctx.arc(d.x,d.y,4,0,7); ctx.fill();
+      if (d.r > 0){ ctx.strokeStyle = `rgba(255,61,113,${d.r})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(d.x,d.y,4+(1-d.r)*36,0,7); ctx.stroke(); d.r -= .02; }
+      continue;
+    }
+    ctx.fillStyle = d.s > .02 ? (d.v && d.s > .35 ? `rgba(255,61,113,${.35+d.s*.65})` : `rgba(51,70,255,${.35+d.s*.65})`) : "rgba(11,21,38,.2)";
+    ctx.beginPath(); ctx.arc(d.x,d.y,1.1+d.s*2.2+(d.v?d.s*1.6:0),0,7); ctx.fill();
+  }
+  ctx.strokeStyle = "rgba(51,70,255,.18)"; ctx.beginPath(); ctx.arc(mx,my,R*.72,0,7); ctx.stroke();
+  if (!reduce) requestAnimationFrame(frame);
+}
+const pos = e => { const p = e.touches ? e.touches[0] : e; mouse.x = p.clientX; mouse.y = p.clientY; mouse.on = true; mouse.t = performance.now(); };
+cv.addEventListener("pointermove", pos); cv.addEventListener("touchmove", pos, {passive:true});
+cv.addEventListener("pointerleave", () => mouse.on = false);
+addEventListener("resize", () => { build(); if (reduce) frame(0); });
+build(); reduce ? frame(0) : requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

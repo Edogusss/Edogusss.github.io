@@ -1,43 +1,52 @@
 ---
 baslik: "Bu siteyi nasıl yaptım?"
-tarih: 2026-10-20
+tarih: 2026-12-20
 tur: blog
-ozet: Özgeçmişimi klasik bir CV, kariyerimi canlı bir evren ağı ve telefona özel dört farklı deneyim olarak gösteren bu sitenin arkasındaki fikirler.
+ozet: Sitemi baştan yeniden tasarladım. İmleçle açık aranan açılış ekranı, saate göre değişen "Şu an" bölümü, gizli terminal ve arkadaki basit yapı.
 etiketler: [web, javascript, canvas, tasarım]
 ---
 
-## Neden sıradan bir CV değil?
+## Neden yeniden yaptım?
 
-Özgeçmişler genelde birbirine benziyor. Ben hem işe yarar, hem de yeteneklerimin birbirine nasıl bağlandığını gösteren bir şey istedim. O yüzden aynı içeriği birkaç farklı şekilde sundum.
+İlk sürümde aynı içeriği birçok farklı şekilde gösteriyordum: klasik bir CV, bir evren görünümü ve telefona özel dört ayrı deneyim. Fikir eğlenceliydi ama bakımı zordu ve ziyaret eden biri neye bakacağını kestiremiyordu. Bu sefer tek bir sayfa yaptım ve o sayfanın iyi olmasına odaklandım.
 
-## Üç masaüstü görünümü
+İlham aldığım yerler Apple, OpenAI ve Google'ın Antigravity sayfaları oldu: büyük yazılar, bol boşluk ve kaydırdıkça bir şeylerin olduğu sayfalar.
 
-- **Klasik CV.** Sade, iyi dizilmiş, yazdırınca düzgün bir kâğıt CV çıkan ana sayfa.
-- **Evren.** Kariyerimi bir yıldız ağı olarak gösteriyor: deneyimlerim, projelerim ve yeteneklerim birbirine bağlı düğümler. Alttaki zaman çizelgesini kaydırınca ağ yıl yıl büyüyor. Hiçbir kütüphane kullanmıyor; fizik motorunu (düğümlerin birbirini itmesi, bağlantıların yay gibi davranması) kendim yazdım.
-- **CTF & Blog.** Yazılarımın listesi, arama ve etiketlerle.
+## Açılış: açığı bul
 
-## Telefona özel dört deneyim
+Açılış ekranı bir nokta ağı. İmleç bir tarayıcı gibi üzerinde dolaşıyor, yaklaştığı noktalar mavileşip kenara itiliyor. Ağın içinde rastgele yerlere 7 tane "açık" saklı; imleci gezdirdikçe bunlar kırmızı bir hedef işaretiyle ortaya çıkıyor ve sayaç artıyor. Telefonda aynı şey parmakla yapılıyor. Başlıktaki cümle de buna bağlı: "Her sistemin bir açığı vardır. Önce ben bulurum."
 
-Telefondan girildiğinde rastgele dört farklı sürümden biri açılıyor:
-
-1. **Sohbet** — WhatsApp gibi; sorulara dokunarak tanışıyorsun.
-2. **Hikâye** — Instagram hikâyeleri gibi tam ekran kartlar.
-3. **Kaydırdıkça büyüyen ağ** — evren görünümünün dikey, mobil hâli.
-4. **Terminal** — komutlarla gezilen, gizli komutları da olan bir ekran.
-
-## Nasıl çalışıyor?
-
-Tüm site saf HTML, CSS ve JavaScript. Derleme adımı yok. Bütün içerik tek bir veri dosyasında duruyor; sayfalar bu dosyayı okuyor, yani bir bilgiyi bir kez güncelleyince her yerde değişiyor. Yazılar basit Markdown dosyaları; klasöre yeni bir dosya atınca listeye kendiliğinden ekleniyor. Site GitHub Pages'te yayında.
-
-Evrendeki fizik şöyle çalışıyor — her kare, bağlı iki düğüm arasındaki mesafeyi ideal uzunluğa doğru çekiyor:
+Her şey tek bir `<canvas>` üzerinde çiziliyor. Her karede her noktanın imlece uzaklığına bakılıyor ve bu uzaklıktan yumuşak bir etki değeri hesaplanıyor:
 
 ```js
-const l = (d - L) / d * alpha * strength;
-b.vx -= dx * l; b.vy -= dy * l;
-a.vx += dx * l; a.vy += dy * l;
+const k = Math.max(0, 1 - dist / R);
+const e = k * k * (3 - 2 * k);   // yumuşak geçiş (smoothstep)
+d.s += (e - d.s) * 0.18;          // ani değil, süzülerek değişsin
 ```
+
+## "Şu an" bölümü
+
+Bu bölüm ziyaretçi nerede olursa olsun İstanbul saatine bakıyor ve o an ne yaptığımı gösteriyor. Mesai saatlerinde web testi, phishing simülasyonu gibi konular sırayla dönüyor; gece geç saatlerde kişisel projelerim. Altındaki 24 saatlik şeritte şu anki saat kırmızı bir çizgiyle görünüyor. Programın kendisi tek bir veri dosyasında duruyor, değiştirmek için sadece saatleri düzenlemem yetiyor.
+
+## Her projeye bir sahne
+
+Projeler bölümünde sol tarafta yazı, sağ tarafta kaydırdıkça değişen bir sahne var. Orbit için konuşan bir küre, ReconSuite için tarama yapan bir eklenti penceresi, test labı için makineleri sırayla ele geçiren bir saldırı haritası, XSS Akademi için seviye seviye değişen payload'lar. Hepsi resim ya da video değil; HTML, CSS ve biraz JavaScript.
+
+## Gizli terminal
+
+Klavyede `~` tuşuna basınca üstten bir terminal açılıyor. `help` yazınca komutlar çıkıyor: `whoami`, `ls projeler`, `cat orbit`, `nmap edogu.online` gibi. `nmap` çıktısındaki portlara tıklayınca sitenin ilgili bölümüne gidiyorsun. Bir de `cat flag.txt` var; ama açılış ekranındaki 7 açığı bulmadan okunmuyor.
+
+## Arkadaki yapı
+
+- **Derleme adımı yok.** Site saf HTML, CSS ve JavaScript.
+- **Tek veri dosyası.** Deneyimim, projelerim, yeteneklerim ve günlük programım `assets/veri.js` dosyasında. Bir bilgiyi orada güncelleyince sayfanın her yerinde değişiyor.
+- **Yazılar Markdown.** `yazilar/` klasörüne yeni bir `.md` dosyası koyunca GitHub Actions listeyi kendisi oluşturuyor ve yazı yayına giriyor.
+- **İki dil.** Sağ üstteki düğmeyle Türkçe ve İngilizce arasında geçiş yapılabiliyor; seçim tarayıcıda hatırlanıyor.
+- **Barındırma.** Site GitHub Pages'te duruyor. Alan adı edogu.online; DNS'i Cloudflare'da.
+- **Güvenlik.** Sitede bir açık bulan biri bana nasıl ulaşacağını `/.well-known/security.txt` dosyasında bulabiliyor.
 
 ## Sırada ne var?
 
 - Daha fazla CTF çözümü
-- Projelerin ayrıntılı yazıları (bu da onlardan biri)
+- CTF profillerim ve sertifikalarım için ayrı bölümler
+- Hafta sonu için ayrı bir "Şu an" programı
