@@ -42,7 +42,7 @@
       "knowsAbout": ["Penetration testing", "Web application security", "Phishing simulation", "Active Directory", "CTF", "Artificial intelligence"],
       "knowsLanguage": ["tr", "en", "de"],
       "nationality": { "@type": "Country", "name": "Türkiye" },
-      "sameAs": ["https://github.com/Edogusss", "https://www.linkedin.com/in/do%C4%9Fukan-sansar-b55b90273"]
+      "sameAs": ["https://github.com/Edogusss", "https://www.linkedin.com/in/do%C4%9Fukan-sansar-b55b90273", "https://www.instagram.com/dogukansansar/"]
     },
     {
       "@type": "WebSite",
@@ -1429,7 +1429,7 @@ function runCmd(raw){
     default: tPrint(t.notfound(cmd), "e");
   }
 }
-const TAB_WORDS = ["help","whoami","about","now","ls","cat","skills","exp","blog","contact","open","nmap","lang","clear","exit","flag.txt","github","linkedin","cv","edogu.online"];
+const TAB_WORDS = ["help","whoami","about","now","ls","cat","skills","exp","blog","contact","open","nmap","lang","clear","exit","flag.txt","github","linkedin","instagram","cv","edogu.online"];
 $("#termForm").addEventListener("submit", e => { e.preventDefault(); const v = tIn.value; tIn.value = ""; runCmd(v); });
 tIn.addEventListener("keydown", e => {
   if (e.key === "ArrowUp"){ e.preventDefault(); if (tHi > 0) tIn.value = tHist[--tHi]; }

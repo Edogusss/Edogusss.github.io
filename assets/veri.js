@@ -17,6 +17,7 @@ const PROFILE = {
   socials: [
     { label: "GitHub",   url: "https://github.com/Edogusss" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/do%C4%9Fukan-sansar-b55b90273" },
+    { label: "Instagram", url: "https://www.instagram.com/dogukansansar/" },
   ],
   languages: { tr: "Türkçe (ana dil) · İngilizce (C1) · Almanca (B2)", en: "Turkish (native) · English (C1) · German (B2)" },
   cvPdf: { tr: "assets/cv/Dogukan-Sansar-CV-TR.pdf", en: "assets/cv/Dogukan-Sansar-CV-EN.pdf" },
