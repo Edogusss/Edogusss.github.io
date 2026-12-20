@@ -64,4 +64,4 @@ Geliştirirken kendime bir kural koydum: *"Önce çalışan sistem, sonra özell
 - Hoparlör ve mikrofonu aynı kutuda olan bir **Raspberry Pi** cihazı
 - Küçük ekipler için çok kullanıcılı sürüm
 
-Orbit'in kodu şimdilik gizli. Merak ettiğin bir şey olursa [bana yazabilirsin](mailto:talhadogukansansar@gmail.com).
+Orbit'in kodu şimdilik gizli. Merak ettiğin bir şey olursa [bana yazabilirsin](mailto:iletisim@edogu.online).

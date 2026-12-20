@@ -2,7 +2,7 @@
 # Bu sitede bir açık bulduysan lütfen aşağıdaki adrese yaz. Teşekkürler!
 # If you found a vulnerability on this site, please write to the address below. Thank you!
 
-Contact: mailto:talhadogukansansar@gmail.com
+Contact: mailto:iletisim@edogu.online
 Expires: 2027-12-20T00:00:00.000Z
 Preferred-Languages: tr, en
 Canonical: https://edogu.online/.well-known/security.txt

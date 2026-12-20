@@ -11,7 +11,7 @@ const PROFILE = {
     tr: "Lise öğrencisiyim ve 2 yılı aşkın süredir ForDefence'ta junior pentester olarak çalışıyorum. Sızma testleri ve phishing farkındalık simülasyonları yapıyor, boş zamanlarımda kendi güvenlik ve yapay zekâ araçlarımı geliştiriyorum.",
     en: "I'm a high school student and have been working as a junior penetration tester at ForDefence for over two years. I run penetration tests and phishing awareness simulations, and in my spare time I build my own security and AI tools.",
   },
-  email: "talhadogukansansar@gmail.com",
+  email: "iletisim@edogu.online",
   socials: [
     { label: "GitHub",   url: "https://github.com/Edogusss" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/do%C4%9Fukan-sansar-b55b90273" },
