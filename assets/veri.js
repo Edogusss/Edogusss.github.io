@@ -54,7 +54,7 @@ const ITEMS = [
   { id: "orbit", type: "project", year: 2026.53, title: "Orbit",
     desc: { tr: "Kendi sunucumda çalışan, WhatsApp ve Telegram üzerinden konuşan, sesle uyanan ve sesimden beni tanıyan yapay zekâ asistanı. Takvim, mail, hatırlatma ve toplantı notlarını tek yerde topluyor.",
             en: "A self-hosted AI assistant that talks over WhatsApp and Telegram, wakes up by voice and recognises me by my voice. It brings calendar, mail, reminders and meeting notes together." },
-    links: ["me", "python", "fastapi", "nextjs", "ts", "docker", "postgres", "redis", "llm", "voice"], url: "yazi.html?y=orbit" },
+    links: ["me", "python", "fastapi", "nextjs", "ts", "docker", "postgres", "redis", "llm", "voice"], url: "yazi.html?y=orbit", site: "https://orbit.edogu.online/" },
   { id: "site", type: "project", year: 2026.97, title: { tr: "Bu site", en: "This site" },
     desc: { tr: "Şu an gezdiğin site: imleçle açık aranan bir açılış, saatime göre değişen bir \"Şu an\" bölümü, her projeye özel hareketli sahneler, ~ tuşuyla açılan gizli bir terminal ve Markdown dosyalarından kendiliğinden oluşan bir CTF ve blog bölümü.",
             en: "The site you're on: an opening where you hunt for flaws with your cursor, a \"right now\" section that follows my day, an animated scene for every project, a hidden terminal behind the ~ key and a CTF and blog section built automatically from Markdown files." },
@@ -63,7 +63,7 @@ const ITEMS = [
     with: { name: "Mert Ergün", url: "https://github.com/Mert305" },
     desc: { tr: "Mert Ergün ile birlikte geliştirdiğimiz, bug bounty ve sızma testi sırasında keşiften rapora kadar yardımcı olan bir Chrome eklentisi. Aktif testler yalnızca kapsam listesindeki hedeflerde ve açık onayla çalışıyor.",
             en: "A Chrome extension we built with Mert Ergün that helps during bug bounty and penetration testing, from recon to reporting. Active tests only run on in-scope targets with explicit consent." },
-    links: ["me", "websec", "pentest", "js", "chromeext", "reporting"], url: "yazi.html?y=reconsuite" },
+    links: ["me", "websec", "pentest", "js", "chromeext", "reporting"], url: "yazi.html?y=reconsuite", site: "https://reconsuite.edogu.online/" },
 
   // ---- Yetenekler / Skills  (yılı otomatik)
   { id: "pentest", type: "skill", title: { tr: "Sızma Testi", en: "Penetration Testing" }, group: "sec" },

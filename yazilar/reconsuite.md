@@ -6,6 +6,8 @@ ozet: Mert Ergün ile birlikte geliştirdiğimiz, bug bounty ve sızma testi sı
 etiketler: [reconsuite, web-güvenliği, bug-bounty, chrome-eklentisi]
 ---
 
+> ReconSuite'in tanıtım sitesi: [reconsuite.edogu.online](https://reconsuite.edogu.online/)
+
 > Bu proje [Mert Ergün](https://github.com/Mert305) ile birlikte geliştiriliyor.
 
 ## ReconSuite nedir?

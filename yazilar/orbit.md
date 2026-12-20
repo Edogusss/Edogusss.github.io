@@ -6,6 +6,8 @@ ozet: Kendi sunucumda çalışan, sesle uyanan, sesimden beni tanıyan ve WhatsA
 etiketler: [orbit, yapay-zeka, proje, gizlilik]
 ---
 
+> Orbit'in tanıtım sitesi: [orbit.edogu.online](https://orbit.edogu.online/)
+
 ## Orbit nedir?
 
 Orbit, kişisel kullanım için geliştirdiğim bir **yapay zekâ yönetici asistanı**. Takvimimi, maillerimi, hatırlatmalarımı ve toplantı notlarımı tek yerde topluyor. Onunla ayrı bir uygulama açmadan, zaten her gün kullandığım **WhatsApp ve Telegram** üzerinden ya da sesle konuşuyorum.

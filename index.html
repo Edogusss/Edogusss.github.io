@@ -658,7 +658,7 @@ const STR = {
     manifesto:"Bir sistemin ne kadar güvenli olduğunu anlamanın dürüst bir yolu var: ona gerçekten saldırmak. Ben bunu izinle, raporla ve her bulguyu nasıl kapatacağınızı göstererek yapıyorum.",
     scan_touch:"Parmağını gezdir, açıkları bul:",
     f_role:"Rol", f_org:"Şirket", f_since:"Başlangıç", f_lang:"Diller",
-    feat:"Öne çıkan", with:"ile", read:"Yazıyı oku", langs:"Diller", found:"açık bulundu",
+    feat:"Öne çıkan", with:"ile", read:"Yazıyı oku", site:"Siteyi aç", langs:"Diller", found:"açık bulundu",
     sending:"Gönderiliyor…", sent:"Mesajın geldi, teşekkürler! En kısa sürede dönerim.", e_fields:"Lütfen adını, geçerli bir e-posta adresini ve mesajını yaz.", e_captcha:"Doğrulama tamamlanmadı. Kutucuğun yüklenmesini bekleyip tekrar dene.", e_send:"Mesaj gönderilemedi. Doğrudan e-posta atabilirsin.", fullname:"Tam adım", alias:"Kullanıcı adım", post:"Blog", ctf:"CTF", min:"dk", tz:"İstanbul saati", next:"Sıradaki", certs:"Sertifikalar ve eğitimler", done:"Alındı", preparing:"Hazırlanıyor", solved:"çözüldü", weekend:"Hafta sonu"
   },
   en:{
@@ -678,7 +678,7 @@ const STR = {
     s3:"Tooling and writing", s3p:"I build the tools I need and share what I learn through CTF write-ups and blog posts.",
     s3a:"Security extensions and test labs", s3b:"An AI assistant and automations", s3c:"CTF write-ups and security articles in Turkish",
     proj_h:"Projects", proj_p:"Outside work, I build the tools I need myself.",
-    feat:"Featured", with:"with", read:"Read the post", langs:"Languages", found:"flaws found",
+    feat:"Featured", with:"with", read:"Read the post", site:"Visit site", langs:"Languages", found:"flaws found",
     skills_h:"Skills",
     wr_h:"CTF & blog", wr_p:"My latest posts and CTF write-ups (in Turkish).", all_posts:"All posts",
     sending:"Sending…", sent:"Got your message, thank you! I will get back to you soon.", e_fields:"Please enter your name, a valid email address and your message.", e_captcha:"Verification didn't complete. Wait for the check box to load and try again.", e_send:"The message couldn't be sent. You can email me directly.", fullname:"Full name", alias:"Handle", post:"Blog", ctf:"CTF", min:"min", tz:"Istanbul time", next:"Up next", certs:"Certifications and training", done:"Earned", preparing:"In progress", solved:"solved", weekend:"Weekend",
@@ -822,6 +822,7 @@ function renderProjects(){
     const w = p.with ? (lang === "tr" ? `<a href="${esc(p.with.url)}" target="_blank" rel="noopener">${esc(p.with.name)}</a> ${S("with")}` : `${S("with")} <a href="${esc(p.with.url)}" target="_blank" rel="noopener">${esc(p.with.name)}</a>`) : "";
     const tag = [i === 0 ? S("feat") : "", String(year), w].filter(Boolean).join(" · ");
     const links = [];
+    if (p.site) links.push(`<a class="plink" href="${esc(p.site)}" target="_blank" rel="noopener">${esc(S("site"))} ↗</a>`);
     if (p.url) links.push(`<a class="plink" href="${esc(p.url)}">${esc(S("read"))}</a>`);
     return `<article class="pblock" data-id="${esc(p.id)}">
       <div class="tag">${tag}</div>
@@ -1289,7 +1290,7 @@ function runCmd(raw){
       if (so) go(so.url, so.label);
       else if (arg === "blog" || arg === "yazilar") go("yazilar.html", "blog");
       else if (arg === "cv" && cv) go(cv, "CV");
-      else { const p = projById(arg); if (p && p.url) go(p.url, T(p.title)); else if (p) { closeTerm(); document.querySelector(`.pblock[data-id="${p.id}"]`).scrollIntoView({behavior:"smooth"}); } else tPrint(t.nofile(arg), "e"); }
+      else { const p = projById(arg); if (p && (p.site || p.url)) go(p.site || p.url, T(p.title)); else if (p) { closeTerm(); document.querySelector(`.pblock[data-id="${p.id}"]`).scrollIntoView({behavior:"smooth"}); } else tPrint(t.nofile(arg), "e"); }
       break; }
     case "nmap": {
       tPrint(t.scanning, "d");
