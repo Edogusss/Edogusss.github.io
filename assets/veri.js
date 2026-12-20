@@ -118,7 +118,22 @@ const SCHEDULE = {
   /* Hafta sonu (cumartesi-pazar) için ayrı program istersen "weekend" içine aynı biçimde blocks yaz.
      Boş bırakırsan hafta sonu da yukarıdaki program gösterilir. Örnek:
      weekend: [ { from: "10:00", to: "14:00", kind: "projects", title: {...}, items: {...} }, ... ] */
-  weekend: [],
+  weekend: [
+    { from: "02:00", to: "11:00", kind: "sleep",
+      title: { tr: "Uyuyorum", en: "Asleep" },
+      items: { tr: ["Hafta sonu uykusu. Yazarsan öğlen dönerim."], en: ["Weekend lie-in. Write to me and I'll reply around noon."] } },
+    { from: "11:00", to: "12:00", kind: "prep",
+      title: { tr: "Hazırlanıyorum", en: "Getting ready" },
+      items: { tr: ["Güne yavaş başlıyorum."], en: ["Taking it slow this morning."] } },
+    { from: "12:00", to: "13:00", kind: "meal",
+      title: { tr: "Kahvaltıdayım", en: "Having breakfast" },
+      items: { tr: ["Hafta sonu kahvaltısı."], en: ["Weekend breakfast."] } },
+    { from: "13:00", to: "02:00", kind: "weekend",
+      title: { tr: "Hafta sonu", en: "Weekend" },
+      items: {
+        tr: ["Kişisel projelerim üzerinde çalışıyorum", "Spordayım", "Ailemle vakit geçiriyorum", "Geziyorum", "Arkadaşlarımlayım"],
+        en: ["Working on my own projects", "Training", "Spending time with my family", "Out exploring", "With friends"] } },
+  ],
 };
 
 /* ---- CTF profilleri: doldurunca "CTF ve blog" bölümünün başında sayaç bandı olarak görünür. Boşsa görünmez.
