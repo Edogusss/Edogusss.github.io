@@ -401,6 +401,7 @@ a{color:inherit}
 @media (max-width:860px){.press-card{grid-template-columns:1fr}}
 
 /* contact form */
+.cform .fnote{grid-column:1/-1;font-size:13px;line-height:1.5;opacity:.6;margin-top:4px}
 .cform{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px;margin-top:56px}
 .cform label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#9AA6BC}
 .cform .full{grid-column:1/-1}
@@ -627,6 +628,7 @@ a{color:inherit}
     <label class="hp" aria-hidden="true">Website<input name="website" id="fWeb" tabindex="-1" autocomplete="off"></label>
     <div class="row2"><div id="ts"></div><button type="submit" id="fSend" data-i18n="f_send">Gönder</button></div>
     <div class="msg" id="fStatus" role="status"></div>
+    <p class="fnote" data-i18n="f_note">Kötüye kullanımı önlemek için gönderdiğin mesajla birlikte IP adresin ve tarayıcı bilgin kaydedilir; bu kayıt 90 gün sonra silinir.</p>
   </form>
   <span class="or" data-i18n="or_mail">Ya da doğrudan e-posta at:</span>
   <button class="mail" id="mailBtn" type="button"><span class="u" id="mailText"></span></button><span class="copied" id="copied" role="status" data-i18n="copied">Kopyalandı</span>
@@ -659,7 +661,7 @@ const STR = {
     scan_touch:"Parmağını gezdir, açıkları bul:",
     f_role:"Rol", f_org:"Şirket", f_since:"Başlangıç", f_lang:"Diller",
     feat:"Öne çıkan", with:"ile", read:"Yazıyı oku", site:"Siteyi aç", langs:"Diller", found:"açık bulundu",
-    sending:"Gönderiliyor…", sent:"Mesajın geldi, teşekkürler! En kısa sürede dönerim.", e_fields:"Lütfen adını, geçerli bir e-posta adresini ve mesajını yaz.", e_captcha:"Doğrulama tamamlanmadı. Kutucuğun yüklenmesini bekleyip tekrar dene.", e_send:"Mesaj gönderilemedi. Doğrudan e-posta atabilirsin.", fullname:"Tam adım", alias:"Kullanıcı adım", post:"Blog", ctf:"CTF", min:"dk", tz:"İstanbul saati", next:"Sıradaki", certs:"Sertifikalar ve eğitimler", done:"Alındı", preparing:"Hazırlanıyor", solved:"çözüldü", weekend:"Hafta sonu"
+    sending:"Gönderiliyor…", e_rate:"Kısa sürede çok fazla mesaj gönderildi. Biraz sonra tekrar dene.", e_blocked:"Mesajın şu an gönderilemiyor.", f_note:"Kötüye kullanımı önlemek için gönderdiğin mesajla birlikte IP adresin ve tarayıcı bilgin kaydedilir; bu kayıt 90 gün sonra silinir.", sent:"Mesajın geldi, teşekkürler! En kısa sürede dönerim.", e_fields:"Lütfen adını, geçerli bir e-posta adresini ve mesajını yaz.", e_captcha:"Doğrulama tamamlanmadı. Kutucuğun yüklenmesini bekleyip tekrar dene.", e_send:"Mesaj gönderilemedi. Doğrudan e-posta atabilirsin.", fullname:"Tam adım", alias:"Kullanıcı adım", post:"Blog", ctf:"CTF", min:"dk", tz:"İstanbul saati", next:"Sıradaki", certs:"Sertifikalar ve eğitimler", done:"Alındı", preparing:"Hazırlanıyor", solved:"çözüldü", weekend:"Hafta sonu"
   },
   en:{
     cv_dl:"Download CV (PDF)", nav_life:"Photos", life_h:"Moments from my life", press_h:"In the press", press_p:"A moment I appeared on TV.", press_src:"atv Ana Haber · 22 October 2025", press_title:"The danger of AI is growing", press_desc:"I appeared in an atv Ana Haber report on the risks that artificial intelligence brings (in Turkish). Nothing loads from YouTube until you press play.", press_yt:"Watch on YouTube", f_name:"Your name", f_email:"Your email", f_msg:"Your message", f_send:"Send", or_mail:"Or email me directly:", nav_about:"About", nav_now:"Right now", now_h:"Right now", nav_exp:"Experience", nav_projects:"Projects", nav_writing:"CTF & blog",
@@ -681,7 +683,7 @@ const STR = {
     feat:"Featured", with:"with", read:"Read the post", site:"Visit site", langs:"Languages", found:"flaws found",
     skills_h:"Skills",
     wr_h:"CTF & blog", wr_p:"My latest posts and CTF write-ups (in Turkish).", all_posts:"All posts",
-    sending:"Sending…", sent:"Got your message, thank you! I will get back to you soon.", e_fields:"Please enter your name, a valid email address and your message.", e_captcha:"Verification didn't complete. Wait for the check box to load and try again.", e_send:"The message couldn't be sent. You can email me directly.", fullname:"Full name", alias:"Handle", post:"Blog", ctf:"CTF", min:"min", tz:"Istanbul time", next:"Up next", certs:"Certifications and training", done:"Earned", preparing:"In progress", solved:"solved", weekend:"Weekend",
+    sending:"Sending…", e_rate:"Too many messages in a short time. Please try again later.", e_blocked:"Your message can't be sent right now.", f_note:"To prevent abuse, your IP address and browser details are stored with your message and deleted after 90 days.", sent:"Got your message, thank you! I will get back to you soon.", e_fields:"Please enter your name, a valid email address and your message.", e_captcha:"Verification didn't complete. Wait for the check box to load and try again.", e_send:"The message couldn't be sent. You can email me directly.", fullname:"Full name", alias:"Handle", post:"Blog", ctf:"CTF", min:"min", tz:"Istanbul time", next:"Up next", certs:"Certifications and training", done:"Earned", preparing:"In progress", solved:"solved", weekend:"Weekend",
     c_lead:"Write to me about a test, a project or just a question.", hello:"Say hello.", copied:"Copied", hint:"Click the address to copy it.",
     f_blog:"CTF & blog", top:"Back to top"
   }
@@ -1059,7 +1061,7 @@ $("#cform").addEventListener("submit", async e => {
     const r = await fetch(FORM_URL, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(data) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.ok){ st.textContent = S("sent"); st.classList.add("ok"); $("#cform").reset(); }
-    else { st.textContent = S(j.error === "captcha" ? "e_captcha" : j.error === "fields" || j.error === "email" ? "e_fields" : "e_send"); st.classList.add("err"); }
+    else { st.textContent = S(j.error === "captcha" ? "e_captcha" : j.error === "fields" || j.error === "email" ? "e_fields" : j.error === "rate" ? "e_rate" : j.error === "blocked" ? "e_blocked" : "e_send"); st.classList.add("err"); }
   } catch { st.textContent = S("e_send"); st.classList.add("err"); }
   btn.disabled = false;
   if (window.turnstile && tsId !== null) turnstile.reset(tsId);
