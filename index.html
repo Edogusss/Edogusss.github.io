@@ -1081,7 +1081,9 @@ const LIFE = [
     ["gece-kopru", .75, {tr:"Gece, köprü manzarası", en:"The bridge at night"}, "high"],
     ["selfie", .75, {tr:"Güneşli bir gün", en:"A sunny day"}, "low"]]},
   { id:"family", t:{tr:"Ailemle", en:"With my family"}, d:{tr:"Hafta sonları en sevdiğim zaman.", en:"My favourite part of the weekend."}, ph:[
-    ["aile-sahil", .75, {tr:"Ailemle sahilde kahvaltı", en:"Breakfast by the sea with my family"}, "low"]]}
+    ["aile-sahil", .75, {tr:"Ailemle sahilde kahvaltı", en:"Breakfast by the sea with my family"}, "low"],
+    ["aile-bogaz", 1.333, {tr:"Boğaz kıyısında", en:"By the Bosphorus"}],
+    ["aile-yemek", .75, {tr:"Ailecek akşam yemeğinde", en:"Family dinner"}]]}
 ];
 function renderLife(){
   $("#lifeChips").innerHTML = LIFE.map((c,i) => `<button type="button" role="tab" data-i="${i}" class="${i===0?"on":""}">${esc(T(c.t))}</button>`).join("");
