@@ -149,6 +149,9 @@ const CTF_PROFILES = [
    status: "done" (alındı) ya da "preparing" (hazırlanıyor)
    Örnek: { title: "eJPT", org: "INE", year: 2026, status: "done", url: "https://..." } */
 const CERTS = [
+  { title: "Claude Code in Action", org: "Anthropic · Claude Academy", year: 2026, status: "done", url: "https://academy.claude.com/verify/3ec422624c6455ca3b4cc330abba8ebf" },
+  { title: "Claude Code 101", org: "Anthropic · Claude Academy", year: 2026, status: "done", url: "https://academy.claude.com/verify/4c204de5c2cdfdf8da85a228292272cb" },
+  { title: "Claude 101", org: "Anthropic · Claude Academy", year: 2026, status: "done", url: "https://academy.claude.com/verify/08add1b72be7c1a7fb04f1f4ba7ad0e1" }
 ];
 
 /* ---- Ortak yardımcılar ---- */
