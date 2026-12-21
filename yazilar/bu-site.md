@@ -14,7 +14,7 @@ etiketler: [web, javascript, canvas, tasarım]
 
 ## Açılış: açığı bul
 
-Açılış ekranı bir nokta ağı. İmleç bir tarayıcı gibi üzerinde dolaşıyor, yaklaştığı noktalar mavileşip kenara itiliyor. Ağın içinde rastgele yerlere 7 tane "açık" saklı; imleci gezdirdikçe bunlar kırmızı bir hedef işaretiyle ortaya çıkıyor ve sayaç artıyor. Telefonda aynı şey parmakla yapılıyor. Başlıktaki cümle de buna bağlı: "Her sistemin bir açığı vardır. Önce ben bulurum."
+Açılış ekranı bir nokta ağı. İmleç bir tarayıcı gibi üzerinde dolaşıyor, yaklaştığı noktalar mavileşip kenara itiliyor. Ağın içinde rastgele yerlere 12 tane "açık" saklı: XSS, SQL Injection, IDOR, SSRF, açık port, zayıf parola gibi. Bazıları imleç değince hemen çıkıyor; SQL Injection, IDOR, SSRF ve RCE gibi derin olanlar için imleci bir saniye kadar üzerinde tutmak gerekiyor, etrafında dolan bir halka taramanın ilerlediğini gösteriyor. Bulunan her açığın adı kısa süre yanında beliriyor ve sayaç artıyor. Telefonda aynı şey parmakla yapılıyor. Bir de üstte ayrı bir nokta katmanı var: noktalar ara ara bir araya gelip Edogu, Doğukan Sansar, Orbit, ReconSuite ve Pentester yazıyor, sonra dağılıyor. Başlıktaki cümle de işimi özetliyor: "Saldırgan gibi düşünürüm, savunma için."
 
 Her şey tek bir `<canvas>` üzerinde çiziliyor. Her karede her noktanın imlece uzaklığına bakılıyor ve bu uzaklıktan yumuşak bir etki değeri hesaplanıyor:
 

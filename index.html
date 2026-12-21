@@ -7,19 +7,19 @@
 <meta name="claude:search" content="Personal portfolio website of a junior penetration tester, in Turkish and English. Visitors move the cursor over an interactive dot field to discover hidden vulnerabilities, scroll through a word-by-word manifesto, read experience, browse animated project scenes, skills and blog posts. Light, editorial look with large type, similar to an Apple-style product page or an interactive resume.">
 <meta name="description" content="Talha Doğukan Sansar (Edogu) — ForDefence'ta junior pentester. Sızma testleri, phishing simülasyonları, CTF çözümleri, blog yazıları ve kendi geliştirdiğim projeler.">
 <meta property="og:title" content="Doğukan Sansar (Edogu) — Junior Pentester">
-<meta property="og:description" content="Her sistemin bir açığı vardır. Önce ben bulurum.">
+<meta property="og:description" content="Saldırgan gibi düşünürüm, savunma için.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://edogu.online/">
 <meta property="og:site_name" content="Doğukan Sansar">
 <meta property="og:image" content="https://edogu.online/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Her sistemin bir açığı vardır. Önce ben bulurum. — Doğukan Sansar, Junior Pentester">
+<meta property="og:image:alt" content="Saldırgan gibi düşünürüm, savunma için. — Doğukan Sansar, Junior Pentester">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Doğukan Sansar — Junior Pentester">
-<meta name="twitter:description" content="Her sistemin bir açığı vardır. Önce ben bulurum.">
+<meta name="twitter:description" content="Saldırgan gibi düşünürüm, savunma için.">
 <meta name="twitter:image" content="https://edogu.online/assets/og.png">
 <link rel="canonical" href="https://edogu.online/">
 <meta name="author" content="Talha Doğukan Sansar">
@@ -106,8 +106,9 @@ a{color:inherit}
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
 #field{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
 .hero-copy{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(40px,9vh,110px);pointer-events:none}
-.hero h1{font-size:clamp(44px,8vw,128px);line-height:.94;letter-spacing:-.045em;font-weight:800;max-width:13.5ch}
-.hero h1 .line{display:block;overflow:hidden}
+.hero h1{font-size:clamp(44px,8vw,128px);line-height:.94;letter-spacing:-.045em;font-weight:800}
+.hero h1 .line{display:block;overflow:hidden;padding:.1em 0 .16em;margin:-.1em 0 -.16em}
+.hero h1 .line span{white-space:nowrap}
 .hero h1 .line span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
 .hero h1 .line:nth-child(2) span{animation-delay:.12s}
 .hero h1 .line:nth-child(3) span{animation-delay:.24s}
@@ -120,6 +121,10 @@ a{color:inherit}
 .scan-dot{width:9px;height:9px;border-radius:50%;background:var(--signal);animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,61,113,.5)}70%,100%{box-shadow:0 0 0 10px rgba(255,61,113,0)}}
 .scan-count.done .scan-dot{background:var(--ok);animation:none}
+.last-vuln{font-family:var(--mono);font-size:12px;color:var(--signal);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+.last-vuln.on{opacity:1;transform:none}
+.scan-count{flex-wrap:wrap;row-gap:4px}
+.scan-hint{flex-basis:100%;font-size:12px;opacity:.7;padding-left:21px}
 
 /* manifesto */
 .manifesto{position:relative;height:260vh}
@@ -478,15 +483,17 @@ a{color:inherit}
   <canvas id="field" aria-hidden="true"></canvas>
   <div class="hero-copy">
     <h1>
-      <span class="line"><span data-i18n="h1a">Her sistemin</span></span>
-      <span class="line"><span data-i18n="h1b">bir açığı vardır.</span></span>
-      <span class="line"><span data-i18n="h1c">Önce ben bulurum.</span></span>
+      <span class="line"><span data-i18n="h1a">Saldırgan gibi</span></span>
+      <span class="line"><span data-i18n="h1b">düşünürüm,</span></span>
+      <span class="line"><span data-i18n="h1c">savunma için.</span></span>
     </h1>
     <div class="hero-meta">
       <p data-i18n="hero_sub">Ben Doğukan Sansar. 2024'ten beri ForDefence'ta junior pentester olarak çalışıyorum; kurumların açıklarını kötü niyetli biri bulmadan önce bulup raporluyorum.</p>
       <div class="scan-count" id="scanCount" aria-live="polite">
         <span class="scan-dot"></span>
-        <span><span data-i18n="scan_label" id="scanLabel">İmleci gezdir, açıkları bul:</span> <b id="found">0</b>/<b id="total">7</b></span>
+        <span><span data-i18n="scan_label" id="scanLabel">İmleci gezdir, açıkları bul:</span> <b id="found">0</b>/<b id="total">12</b></span>
+        <span class="last-vuln" id="lastVuln" aria-live="polite"></span>
+        <span class="scan-hint" data-i18n="scan_hint" id="scanHint">Bazıları için imleci biraz üzerinde tut.</span>
       </div>
     </div>
   </div>
@@ -661,16 +668,16 @@ a{color:inherit}
 const STR = {
   tr:{
     manifesto:"Bir sistemin ne kadar güvenli olduğunu anlamanın dürüst bir yolu var: ona gerçekten saldırmak. Ben bunu izinle, raporla ve her bulguyu nasıl kapatacağınızı göstererek yapıyorum.",
-    scan_touch:"Parmağını gezdir, açıkları bul:",
+    scan_touch:"Parmağını gezdir, açıkları bul:", scan_hint:"Bazıları için imleci biraz üzerinde tut.", scan_hint_touch:"Bazıları için parmağını biraz üzerinde tut.", found_vuln:"Bulundu", well_done:"Tebrikler",
     f_role:"Rol", f_org:"Şirket", f_since:"Başlangıç", f_lang:"Diller",
     feat:"Öne çıkan", with:"ile", read:"Yazıyı oku", site:"Siteyi aç", langs:"Diller", found:"açık bulundu",
     sending:"Gönderiliyor…", e_tel:"Telefon numarasını kontrol et.", e_rate:"Kısa sürede çok fazla mesaj gönderildi. Biraz sonra tekrar dene.", e_blocked:"Mesajın şu an gönderilemiyor.", f_note:"Telefon numaranı yalnızca sana dönüş yapmak için kullanırım. Kötüye kullanımı önlemek için mesajınla birlikte IP adresin ve tarayıcı bilgin de kaydedilir; bu kayıt 90 gün sonra silinir.", sent:"Mesajın geldi, teşekkürler! En kısa sürede dönerim.", e_fields:"Lütfen adını, geçerli bir e-posta adresini ve mesajını yaz.", e_captcha:"Doğrulama tamamlanmadı. Kutucuğun yüklenmesini bekleyip tekrar dene.", e_send:"Mesaj gönderilemedi. Doğrudan e-posta atabilirsin.", fullname:"Tam adım", alias:"Kullanıcı adım", post:"Blog", ctf:"CTF", min:"dk", tz:"İstanbul saati", next:"Sıradaki", certs:"Sertifikalar ve eğitimler", done:"Alındı", preparing:"Hazırlanıyor", solved:"çözüldü", weekend:"Hafta sonu"
   },
   en:{
     cv_dl:"Download CV (PDF)", nav_life:"Photos", life_h:"Moments from my life", press_h:"In the press", press_p:"A moment I appeared on TV.", press_src:"atv Ana Haber · 22 October 2025", press_title:"The danger of AI is growing", press_desc:"I appeared in an atv Ana Haber report on the risks that artificial intelligence brings (in Turkish). Nothing loads from YouTube until you press play.", press_yt:"Watch on YouTube", f_name:"Your name", f_email:"Your email", f_tel:"Phone number", f_opt:"(optional)", e_tel:"Please check the phone number.", f_msg:"Your message", f_send:"Send", or_mail:"Or email me directly:", nav_about:"About", nav_now:"Right now", now_h:"Right now", nav_exp:"Experience", nav_projects:"Projects", nav_writing:"CTF & blog",
-    h1a:"Every system", h1b:"has a flaw.", h1c:"I find it first.",
+    h1a:"I think", h1b:"like an attacker,", h1c:"for the defense.",
     hero_sub:"I'm Doğukan Sansar. Since 2024 I've been a junior penetration tester at ForDefence, finding and reporting organisations' security gaps before someone with bad intentions does.",
-    scan_label:"Move your cursor to find the flaws:", scan_touch:"Drag your finger to find the flaws:",
+    scan_label:"Move your cursor to find the flaws:", scan_touch:"Drag your finger to find the flaws:", scan_hint:"Some need you to hold the cursor still for a moment.", scan_hint_touch:"Some need you to hold your finger still for a moment.", found_vuln:"Found", well_done:"Well done",
     manifesto:"There is one honest way to know how secure a system is: actually attack it. I do it with permission, with a report, and by showing you how to close every finding.",
     about_h:"I think like an attacker and report like a defender.", avail:"Open to opportunities",
     f_role:"Role", f_org:"Company", f_since:"Since", f_lang:"Languages",
@@ -716,8 +723,8 @@ const $$ = s => [...document.querySelectorAll(s)];
 const S = k => (STR[lang] && STR[lang][k]) || STR.tr[k] || TR[k];
 const TR = {};
 $$("[data-i18n]").forEach(el => TR[el.dataset.i18n] = el.textContent);
-if (coarse) $("#scanLabel").dataset.i18n = "scan_touch";
-TR.scan_touch = STR.tr.scan_touch;
+if (coarse){ $("#scanLabel").dataset.i18n = "scan_touch"; $("#scanHint").dataset.i18n = "scan_hint_touch"; }
+TR.scan_touch = STR.tr.scan_touch; TR.scan_hint_touch = STR.tr.scan_hint_touch;
 
 /* ---------- veri.js'ten içerik ---------- */
 const job = ofType("job").sort((a,b) => b.year - a.year)[0];
@@ -1090,40 +1097,119 @@ addEventListener("scroll", () => {
   lastY = y;
 }, {passive:true});
 
-/* ---------- hero nokta alanı ---------- */
+/* ---------- hero nokta alanı: açık avı + noktalardan isimler ---------- */
 (() => {
   const cv = $("#field"), ctx = cv.getContext("2d");
-  let W, H, dpr, dots = [], found = 0;
-  const GAP = 26, R = 150, VULN_N = 7;
+  let W = 0, H = 0, dpr = 1, dots = [], found = 0, prev = performance.now();
+  const GAP = 26, R = 150, HOLD = .9;
+  // [tr adı, derin tarama mı, en adı]; derin olanlarda imleci ~1 sn üzerinde tutmak gerekir
+  const VULNS = [
+    ["XSS", false], ["SQL Injection", true], ["IDOR", true], ["SSRF", true], ["RCE", true], ["CSRF", false],
+    ["Açık port: 22", false, "Open port: 22"], ["Zayıf parola", false, "Weak password"],
+    ["Dizin listeleme", false, "Directory listing"], ["TLS 1.0", false], ["Açık S3 bucket", false, "Public S3 bucket"], ["JWT alg: none", false]
+  ];
+  const VULN_N = VULNS.length;
+  const WORDS = ["Edogu", "Doğukan Sansar", "Orbit", "ReconSuite", "Pentester"];
   const mouse = {x:-999, y:-999, active:false, last:0}, auto = {t:Math.random()*100};
-  const foundEl = $("#found"); $("#total").textContent = VULN_N;
+  const foundEl = $("#found"), lastEl = $("#lastVuln"); $("#total").textContent = VULN_N;
+  const vName = v => (lang === "en" && v[2]) || v[0];
+  let labels = [];
+
+  /* noktalardan yazı */
+  const off = document.createElement("canvas"), octx = off.getContext("2d", {willReadFrequently:true});
+  let parts = [], shapes = {}, wi = 0, phase = "wait", phaseT = 0, queue = [];
+  function region(){
+    // yazı, başlığın hemen üstündeki boşluğa sığdırılır
+    const h1 = $(".hero h1"), hero = $(".hero").getBoundingClientRect();
+    const top = Math.max(84, H*.09), bottom = h1 ? h1.getBoundingClientRect().top - hero.top - H*.04 : H*.45;
+    return {left:W*.05, top, w:W*.9, h:Math.max(60, bottom-top)};
+  }
+  function sample(word){
+    const g = region(), rw = Math.ceil(g.w), rh = Math.ceil(g.h);
+    off.width = rw; off.height = rh; octx.clearRect(0,0,rw,rh);
+    const font = px => `800 ${px}px ${getComputedStyle(document.body).getPropertyValue("--sans") || "sans-serif"}`;
+    const fit = lines => { octx.font = font(100); const w = Math.max(...lines.map(l => octx.measureText(l).width))/100; return Math.min(rh/(lines.length*1.05), (rw*.96)/w, 230); };
+    let lines = [word], size = fit(lines);
+    if (word.includes(" ")){ const two = word.split(" "), s2 = fit(two); if (s2 > size*1.25) { lines = two; size = s2; } }
+    octx.font = font(size); octx.fillStyle = "#000"; octx.textAlign = "center"; octx.textBaseline = "middle";
+    const lh = size*1.02, y0 = rh/2 - (lines.length-1)*lh/2;
+    lines.forEach((l,i) => octx.fillText(l, rw/2, y0 + i*lh));
+    const data = octx.getImageData(0,0,rw,rh).data;
+    let step = Math.max(3, Math.round(size/26)), pts;
+    do {
+      pts = [];
+      for (let y = step/2|0; y < rh; y += step) for (let x = step/2|0; x < rw; x += step)
+        if (data[((y|0)*rw + (x|0))*4 + 3] > 140) pts.push({x:g.left + x, y:g.top + y});
+      step += 1;
+    } while (pts.length > (W < 700 ? 1200 : 2400));
+    return pts.sort((p,q) => p.x - q.x);
+  }
+  function buildWords(){
+    shapes = {}; let max = 0;
+    for (const w of [...WORDS, S("well_done")]){ shapes[w] = sample(w); max = Math.max(max, shapes[w].length); }
+    while (parts.length < max) parts.push({x:Math.random()*W, y:Math.random()*H*.5, vx:0, vy:0, tx:0, ty:0, on:false, a:0});
+    parts.length = max;
+  }
+  function formWord(w){
+    const pts = shapes[w] || [];
+    const order = parts.map((p,i) => i).sort((i,j) => parts[i].x - parts[j].x);
+    // hedefleri parçacıklara soldan sağa sırayla dağıt; artanlar boşta süzülür
+    const n = pts.length, m = parts.length;
+    order.forEach((pi, k) => {
+      const p = parts[pi];
+      if (k < m && n){ const t = pts[Math.floor(k*n/m)]; const use = Math.floor(k*n/m) !== Math.floor((k-1)*n/m) || k === 0;
+        p.on = use; if (use){ p.tx = t.x; p.ty = t.y; } }
+      else p.on = false;
+    });
+  }
+  function nextWord(){
+    const w = queue.length ? queue.shift() : WORDS[wi++ % WORDS.length];
+    formWord(w); phase = "form"; phaseT = 0;
+  }
+
   function build(){
     dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
     dots = [];
     const cols = Math.ceil(W/GAP)+1, rows = Math.ceil(H/GAP)+1, ox = (W-(cols-1)*GAP)/2, oy = (H-(rows-1)*GAP)/2;
-    for (let j=0;j<rows;j++) for (let i=0;i<cols;i++) dots.push({x:ox+i*GAP, y:oy+j*GAP, ox:ox+i*GAP, oy:oy+j*GAP, s:0, v:false, f:false, ring:0});
-    const vulns = []; found = 0; foundEl.textContent = 0; $("#scanCount").classList.remove("done");
-    const pool = dots.filter(d => d.oy < H*.55 && d.ox > W*.08 && d.ox < W*.92);
-    let guard = 0;
-    while (vulns.length < VULN_N && pool.length && guard++ < 5000){
+    for (let j=0;j<rows;j++) for (let i=0;i<cols;i++) dots.push({x:ox+i*GAP, y:oy+j*GAP, ox:ox+i*GAP, oy:oy+j*GAP, s:0, v:null, f:false, ring:0, h:0});
+    found = 0; foundEl.textContent = 0; labels = []; lastEl.classList.remove("on"); $("#scanCount").classList.remove("done");
+    const pool = dots.filter(d => d.oy > 80 && d.oy < H*.62 && d.ox > W*.06 && d.ox < W*.94);
+    const picked = []; let guard = 0;
+    while (picked.length < VULN_N && pool.length && guard++ < 8000){
       const d = pool.splice(Math.random()*pool.length|0,1)[0];
-      if (vulns.every(o => Math.hypot(o.ox-d.ox,o.oy-d.oy) > GAP*6)){ d.v = true; vulns.push(d); }
+      if (picked.every(o => Math.hypot(o.ox-d.ox,o.oy-d.oy) > GAP*(W < 700 ? 3.2 : 5))){ d.v = VULNS[picked.length]; picked.push(d); }
     }
+    buildWords();
+    if (phase !== "wait") formWord(WORDS[(wi-1+WORDS.length) % WORDS.length]);
   }
+
+  function onFound(d){
+    d.f = true; d.ring = 1; found++; foundEl.textContent = found;
+    labels.push({d, t:0});
+    lastEl.textContent = S("found_vuln") + ": " + vName(d.v); lastEl.classList.add("on");
+    if (found === VULN_N){ $("#scanCount").classList.add("done"); queue.push(S("well_done")); if (phase === "form" && phaseT > .8) phaseT = 99; }
+  }
+
   function frame(t){
+    const dt = Math.min(.05, (t - prev)/1000); prev = t;
     ctx.clearRect(0,0,W,H);
     let mx = mouse.x, my = mouse.y;
-    if (!mouse.active || t - mouse.last > 4000){ auto.t += .004; mx = W*(.5+.36*Math.sin(auto.t*1.3)); my = H*(.32+.2*Math.sin(auto.t*2.1+1)); }
+    const idle = !mouse.active || t - mouse.last > 4000;
+    if (idle){ auto.t += .004; mx = W*(.5+.36*Math.sin(auto.t*1.3)); my = H*(.32+.2*Math.sin(auto.t*2.1+1)); }
+
+    /* ızgara ve açıklar */
     for (const d of dots){
       const dx = d.ox-mx, dy = d.oy-my, dist = Math.hypot(dx,dy);
       const k = Math.max(0, 1-dist/R), e = k*k*(3-2*k);
       d.s += (e-d.s)*.18;
       const push = d.s*14;
       d.x = d.ox + (dist ? dx/dist : 0)*push; d.y = d.oy + (dist ? dy/dist : 0)*push;
-      if (d.v && !d.f && dist < 46 && mouse.active){
-        d.f = true; d.ring = 1; found++; foundEl.textContent = found;
-        if (found === VULN_N) $("#scanCount").classList.add("done");
+      if (d.v && !d.f){
+        if (!idle && dist < 46){
+          if (d.v[1]){ d.h += dt; if (d.h >= HOLD) onFound(d); }
+          else onFound(d);
+        } else d.h = Math.max(0, d.h - dt*1.5);
       }
       if (d.f){
         ctx.fillStyle = "#FF3D71"; ctx.beginPath(); ctx.arc(d.x,d.y,4,0,Math.PI*2); ctx.fill();
@@ -1137,17 +1223,60 @@ addEventListener("scroll", () => {
       if (d.s > .02){ const a = .35+d.s*.65; ctx.fillStyle = d.v && d.s > .35 ? `rgba(255,61,113,${a})` : `rgba(51,70,255,${a})`; }
       else ctx.fillStyle = "rgba(11,21,38,.22)";
       ctx.beginPath(); ctx.arc(d.x,d.y,r,0,Math.PI*2); ctx.fill();
+      if (d.v && d.h > 0){
+        ctx.strokeStyle = "rgba(255,61,113,.9)"; ctx.lineWidth = 2; ctx.beginPath();
+        ctx.arc(d.x, d.y, 11, -Math.PI/2, -Math.PI/2 + Math.PI*2*Math.min(1, d.h/HOLD)); ctx.stroke();
+      }
     }
+
+    /* noktalardan isimler */
+    if (phase !== "wait"){
+      phaseT += dt;
+      if (phase === "form" && phaseT > (queue.length ? 1.6 : 3.4)){ phase = "scatter"; phaseT = 0; }
+      else if (phase === "scatter" && phaseT > 1.2) nextWord();
+    }
+    const forming = phase === "form";
+    for (const p of parts){
+      if (forming && p.on){
+        p.vx += (p.tx - p.x)*.055; p.vy += (p.ty - p.y)*.055; p.vx *= .8; p.vy *= .8;
+        p.a += (.85 - p.a)*.08;
+      } else {
+        p.vx += (Math.random()-.5)*.35; p.vy += (Math.random()-.5)*.35 - .01;
+        p.vx *= .95; p.vy *= .95; p.a += ((phase === "wait" ? 0 : .16) - p.a)*.05;
+      }
+      const dx = p.x - mx, dy = p.y - my, d2 = dx*dx + dy*dy;
+      if (d2 < 8100 && d2 > 1){ const f = (1 - Math.sqrt(d2)/90)*2.2; const dd = Math.sqrt(d2); p.vx += dx/dd*f; p.vy += dy/dd*f; }
+      p.x += p.vx; p.y += p.vy;
+      if (p.a > .02){ ctx.fillStyle = `rgba(11,21,38,${p.a.toFixed(3)})`; ctx.fillRect(p.x-1.2, p.y-1.2, 2.4, 2.4); }
+    }
+
+    /* bulunan açık etiketleri */
+    ctx.font = `600 12px ${getComputedStyle(document.body).getPropertyValue("--mono") || "monospace"}`;
+    for (const l of labels){
+      l.t += dt; if (l.t > 2.6) continue;
+      const a = l.t < .2 ? l.t/.2 : Math.max(0, 1 - (l.t - 1.8)/.8);
+      const txt = vName(l.d.v), tw = ctx.measureText(txt).width;
+      const x = Math.min(W - tw - 26, l.d.x + 16), y = l.d.y - 14 - l.t*4;
+      ctx.fillStyle = `rgba(255,61,113,${.12*a})`; ctx.fillRect(x - 6, y - 13, tw + 12, 20);
+      ctx.fillStyle = `rgba(200,20,70,${a})`; ctx.fillText(txt, x, y + 1);
+    }
+
     ctx.strokeStyle = "rgba(51,70,255,.18)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(mx,my,R*.72,0,Math.PI*2); ctx.stroke();
     if (!reduce) requestAnimationFrame(frame);
   }
   function pos(e){ const r = cv.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; mouse.x = p.clientX-r.left; mouse.y = p.clientY-r.top; mouse.active = true; mouse.last = performance.now(); }
   cv.addEventListener("pointermove", pos);
   cv.addEventListener("touchmove", pos, {passive:true});
+  cv.addEventListener("touchstart", pos, {passive:true});
   cv.addEventListener("pointerleave", () => { mouse.active = false; });
-  addEventListener("resize", () => { build(); if (reduce) frame(0); });
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { build(); if (reduce) frame(prev); }, 150); });
   build();
-  if (reduce){ frame(0); $("#scanCount").style.display = "none"; } else requestAnimationFrame(frame);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    buildWords();
+    if (reduce){ formWord(WORDS[0]); parts.forEach(p => { if (p.on){ p.x = p.tx; p.y = p.ty; p.a = .85; } }); phase = "form"; frame(performance.now()); return; }
+    setTimeout(() => { phase = "scatter"; phaseT = 1.2; parts.forEach(p => { p.x = Math.random()*W; p.y = H*(.05 + Math.random()*.5); }); }, 900);
+  });
+  if (reduce){ frame(prev); $("#scanCount").style.display = "none"; } else requestAnimationFrame(frame);
 })();
 
 /* ---------- manifesto ---------- */
@@ -1206,7 +1335,7 @@ const TT = {
     nofile:f=>`cat: ${f}: böyle bir dosya yok`,
     sudo:"Bu girişim rapora eklenecek. 🙂 Yetki yükseltme yalnızca kapsam içinde ve izinle yapılır.",
     flagLocked:(f,t)=>`Erişim reddedildi. Önce açılış ekranındaki açıkları bul (${f}/${t}).`,
-    flagOk:"Tebrikler, 7 açığın hepsini buldun. Bana yaz, bir ara beraber kahve içelim.",
+    flagOk:"Tebrikler, 12 açığın hepsini buldun. Bana yaz, bir ara beraber kahve içelim.",
     opening:t=>`${t} açılıyor…`,
     scanning:"Nmap taraması başlatılıyor…",
     rm:"rm: izin verilmedi. Burada sadece okuma yetkin var.",
@@ -1220,7 +1349,7 @@ const TT = {
     nofile:f=>`cat: ${f}: no such file`,
     sudo:"This attempt will be added to the report. 🙂 Privilege escalation only happens in scope and with permission.",
     flagLocked:(f,t)=>`Access denied. Find the flaws on the opening screen first (${f}/${t}).`,
-    flagOk:"Well done, you found all 7 flaws. Write to me and let's grab a coffee sometime.",
+    flagOk:"Well done, you found all 12 flaws. Write to me and let's grab a coffee sometime.",
     opening:t=>`Opening ${t}…`,
     scanning:"Starting Nmap scan…",
     rm:"rm: permission denied. You only have read access here.",
@@ -1267,7 +1396,7 @@ function runCmd(raw){
       if (!arg) { tPrint(t.nofile(""), "e"); break; }
       if (/flag/.test(arg)){
         const f = +$("#found").textContent, tot = +$("#total").textContent;
-        if (f >= tot){ tPrint("flag{h3r_s1st3m1n_b1r_4c1g1_v4rd1r}", "c"); tPrint(t.flagOk); }
+        if (f >= tot){ tPrint("flag{s4ld1rg4n_g1b1_dusun}", "c"); tPrint(t.flagOk); }
         else tPrint(t.flagLocked(f, tot), "e");
         break;
       }
