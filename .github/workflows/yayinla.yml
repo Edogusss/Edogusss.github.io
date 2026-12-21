@@ -36,6 +36,9 @@ jobs:
         run: |
           mkdir _site
           rsync -a --exclude '.git' --exclude '.github' --exclude '.claude' --exclude '_site' --exclude 'araclar' --exclude 'YAZI-EKLEME.md' ./ _site/
+          # Tarayıcılar eski dosyayı önbellekten göstermesin: her yayında js/css adresine sürüm ekle
+          V="${GITHUB_SHA::8}"
+          sed -i -E "s#(assets/(veri|blog)\.(js|css))\"#\1?v=$V\"#g" _site/*.html
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
