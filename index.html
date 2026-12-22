@@ -120,8 +120,8 @@ body.dark{--paper:#0B1526;--paper-2:#14213A;--ink:#F2F4F7;--ink-2:#A3AFC4;--mist
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
 #field{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;display:block;z-index:-1;pointer-events:none}
 .hero{cursor:crosshair}
-.hero-copy{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(40px,9vh,110px);pointer-events:none}
-.hero h1{font-size:clamp(44px,8vw,128px);line-height:.94;letter-spacing:-.045em;font-weight:800}
+.hero-copy{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(32px,6vh,72px);pointer-events:none}
+.hero h1{font-size:clamp(38px,min(6vw,10.5vh),104px);line-height:.94;letter-spacing:-.045em;font-weight:800}
 .hero h1 .line{display:block;overflow:hidden;padding:.1em 0 .16em;margin:-.1em 0 -.16em}
 .hero h1 .line span{white-space:nowrap}
 .hero h1 .line span{display:inline-block;transform:translateY(105%);animation:rise 1.1s var(--ease) forwards}
@@ -129,7 +129,7 @@ body.dark{--paper:#0B1526;--paper-2:#14213A;--ink:#F2F4F7;--ink-2:#A3AFC4;--mist
 .hero h1 .line:nth-child(3) span{animation-delay:.24s}
 @keyframes rise{to{transform:none}}
 @keyframes fade{to{opacity:1}}
-.hero-meta{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;margin-top:34px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;margin-top:26px}
 .hero-meta p{max-width:40ch;color:var(--ink-2);font-size:clamp(16px,1.35vw,19px);opacity:0;animation:fade 1s .7s var(--ease) forwards}
 .scan-count{pointer-events:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-2);opacity:0;animation:fade 1s 1.1s var(--ease) forwards}
 .scan-count b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700}
@@ -351,22 +351,20 @@ body.dark{--paper:#0B1526;--paper-2:#14213A;--ink:#F2F4F7;--ink-2:#A3AFC4;--mist
 
 /* skills */
 .skills{padding:clamp(56px,8vh,100px) 0;overflow:clip}
-.mq{overflow:hidden;padding:.18em 0;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.mq-in{display:flex;width:max-content;animation:mq 46s linear infinite}
-.mq.rev .mq-in{animation-direction:reverse}
-.mq:hover .mq-in{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
-.mq-set{display:flex;align-items:center;flex:none}
-.mq span{font-size:clamp(34px,5.2vw,80px);font-weight:800;letter-spacing:-.045em;line-height:1.15;white-space:nowrap;padding:0 .32em;transition:color .25s}
-.mq.rev span{color:var(--paper);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
-.mq span:hover{color:var(--blue)}
-.mq.rev span:hover{color:var(--paper);-webkit-text-stroke-color:var(--blue)}
-.mq em{font-style:normal;font-size:14px;font-weight:600;white-space:nowrap;color:#fff;background:var(--blue);border-radius:999px;padding:6px 14px;margin:0 10px 0 26px}
-.langs{margin:clamp(32px,5vh,56px) var(--pad) 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 28px;align-items:baseline;border-top:1px solid var(--ink);padding-top:18px}
-.langs h3{font-size:15px;font-weight:600;color:var(--ink-2)}
-.langs div{font-size:clamp(20px,2vw,30px);font-weight:700;letter-spacing:-.02em}
-.langs small{font-size:.6em;font-weight:500;color:var(--ink-2);letter-spacing:0}
-@media (max-width:700px){.langs{grid-template-columns:repeat(3,minmax(0,1fr))}.langs h3{grid-column:1/-1}.langs small{display:block}}
+.srow{margin:0 var(--pad);display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr);gap:14px 40px;padding:clamp(20px,3vh,30px) 0;border-top:1px solid var(--mist)}
+.srow:first-child{border-top-color:var(--ink)}
+.srow h3{font-size:16px;font-weight:600;color:var(--ink-2);padding-top:12px}
+.spills{display:flex;flex-wrap:wrap;gap:10px}
+.sk{font:inherit;font-size:clamp(17px,1.5vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--ink);background:var(--card);border:0;box-shadow:0 0 0 1px var(--mist);border-radius:14px;padding:12px 18px;transition:background .25s,color .25s,opacity .3s,transform .45s var(--ease),box-shadow .3s}
+button.sk{cursor:pointer}
+.sk sup{font-size:.6em;font-weight:600;color:var(--blue);margin-left:5px;line-height:0;transition:color .25s}
+.sk small{font-size:.75em;font-weight:500;color:var(--ink-2);margin-left:4px}
+.pick .sk:not(.sel){opacity:.35}
+.sk.sel{background:var(--blue);color:#fff;box-shadow:0 14px 30px -12px rgba(51,70,255,.6);transform:translateY(-4px)}
+.sk.sel sup{color:#fff}
+.sused{position:sticky;bottom:0;z-index:2;margin:0 var(--pad);padding:18px 130px 18px 0;border-top:1px solid var(--ink);background:var(--paper);font-size:clamp(17px,1.5vw,21px);color:var(--ink-2);min-height:3.4em}
+.sused b{color:var(--ink);font-weight:700}
+@media (max-width:700px){.srow{grid-template-columns:1fr}.srow h3{padding-top:0}.sk{padding:10px 14px;border-radius:12px}}
 
 /* writing */
 .writing{padding:clamp(56px,8vh,100px) 0 clamp(60px,10vh,120px)}
@@ -504,7 +502,6 @@ body.dark{--paper:#0B1526;--paper-2:#14213A;--ink:#F2F4F7;--ink-2:#A3AFC4;--mist
   .manifesto{height:auto}.manifesto .sticky{position:relative;height:auto;padding-top:20vh;padding-bottom:20vh}
   .manifesto .w{color:var(--ink)}.manifesto .w::after{content:none}
   #field{position:absolute;height:100%}
-  .mq{overflow:visible;-webkit-mask:none;mask:none}.mq-in{flex-wrap:wrap;width:auto}.mq-set{flex-wrap:wrap}.mq-set[aria-hidden]{display:none}
   .tl{--p:1}
 }
 </style>
@@ -716,7 +713,7 @@ body.dark{--paper:#0B1526;--paper-2:#14213A;--ink:#F2F4F7;--ink-2:#A3AFC4;--mist
 const STR = {
   tr:{
     manifesto:"Bir sistemin ne kadar güvenli olduğunu anlamanın dürüst bir yolu var: ona gerçekten saldırmak. Ben bunu izinle, raporla ve her bulguyu nasıl kapatacağınızı göstererek yapıyorum.",
-    scan_touch:"Parmağını gezdir, açıkları bul:", scan_hint:"Bazıları için imleci biraz üzerinde tut.", scan_hint_touch:"Bazıları için parmağını biraz üzerinde tut.", found_vuln:"Bulundu", well_done:"Tebrikler",
+    sk_hint:"Birinin üzerine gel, nerede kullandığımı gör.", sk_hint_t:"Birine dokun, nerede kullandığımı gör.", sk_used:"Kullandığım yerler:", sk_none:"Genel olarak kullanıyorum.", scan_touch:"Parmağını gezdir, açıkları bul:", scan_hint:"Bazıları için imleci biraz üzerinde tut.", scan_hint_touch:"Bazıları için parmağını biraz üzerinde tut.", found_vuln:"Bulundu", well_done:"Tebrikler",
     f_role:"Rol", f_org:"Şirket", f_since:"Başlangıç", f_lang:"Diller",
     feat:"Öne çıkan", with:"ile", read:"Yazıyı oku", site:"Siteyi aç", langs:"Diller", found:"açık bulundu",
     sending:"Gönderiliyor…", e_tel:"Telefon numarasını kontrol et.", e_rate:"Kısa sürede çok fazla mesaj gönderildi. Biraz sonra tekrar dene.", e_blocked:"Mesajın şu an gönderilemiyor.", f_note:"Telefon numaranı yalnızca sana dönüş yapmak için kullanırım. Kötüye kullanımı önlemek için mesajınla birlikte IP adresin ve tarayıcı bilgin de kaydedilir; bu kayıt 90 gün sonra silinir.", sent:"Mesajın geldi, teşekkürler! En kısa sürede dönerim.", e_fields:"Lütfen adını, geçerli bir e-posta adresini ve mesajını yaz.", e_captcha:"Doğrulama tamamlanmadı. Kutucuğun yüklenmesini bekleyip tekrar dene.", e_send:"Mesaj gönderilemedi. Doğrudan e-posta atabilirsin.", fullname:"Tam adım", alias:"Kullanıcı adım", post:"Blog", ctf:"CTF", min:"dk", tz:"İstanbul saati", next:"Sıradaki", certs:"Sertifikalar ve eğitimler", done:"Alındı", preparing:"Hazırlanıyor", solved:"çözüldü", weekend:"Hafta sonu"
@@ -725,7 +722,7 @@ const STR = {
     cv_dl:"Download CV (PDF)", nav_life:"Photos", life_h:"Moments from my life", press_h:"In the press", press_p:"A moment I appeared on TV.", press_src:"atv Ana Haber · 22 October 2025", press_title:"The danger of AI is growing", press_desc:"I appeared in an atv Ana Haber report on the risks that artificial intelligence brings (in Turkish). Nothing loads from YouTube until you press play.", press_yt:"Watch on YouTube", f_name:"Your name", f_email:"Your email", f_tel:"Phone number", f_opt:"(optional)", e_tel:"Please check the phone number.", f_msg:"Your message", f_send:"Send", or_mail:"Or email me directly:", nav_about:"About", nav_now:"Right now", now_h:"Right now", nav_exp:"Experience", nav_projects:"Projects", nav_writing:"CTF & blog",
     h1a:"I think", h1b:"like an attacker,", h1c:"for the defense.",
     hero_sub:"I'm Doğukan Sansar. Since 2024 I've been a junior penetration tester at ForDefence, finding and reporting organisations' security gaps before someone with bad intentions does.",
-    scan_label:"Move your cursor to find the flaws:", scan_touch:"Drag your finger to find the flaws:", scan_hint:"Some need you to hold the cursor still for a moment.", scan_hint_touch:"Some need you to hold your finger still for a moment.", found_vuln:"Found", well_done:"Well done",
+    scan_label:"Move your cursor to find the flaws:", sk_hint:"Hover over one to see where I use it.", sk_hint_t:"Tap one to see where I use it.", sk_used:"Where I use it:", sk_none:"I use it in general work.", scan_touch:"Drag your finger to find the flaws:", scan_hint:"Some need you to hold the cursor still for a moment.", scan_hint_touch:"Some need you to hold your finger still for a moment.", found_vuln:"Found", well_done:"Well done",
     manifesto:"There is one honest way to know how secure a system is: actually attack it. I do it with permission, with a report, and by showing you how to close every finding.",
     about_h:"I think like an attacker and report like a defender.", avail:"Open to opportunities",
     f_role:"Role", f_org:"Company", f_since:"Since", f_lang:"Languages",
@@ -838,11 +835,27 @@ function renderSkills(){
     const m = l.trim().match(/^(.*?)\s*\((.*)\)$/);
     return m ? `${esc(m[1])} <small>${esc(m[2])}</small>` : esc(l.trim());
   });
-  const seg = ([g,list]) => `<em>${esc(T(SKILL_GROUPS[g]) || g)}</em>` + list.map(t => `<span>${esc(t)}</span>`).join("");
-  const G = Object.entries(groups), half = Math.ceil(G.length/2);
-  const band = (gs, cls) => { const h = gs.map(seg).join(""); return `<div class="mq ${cls}"><div class="mq-in"><div class="mq-set">${h}</div><div class="mq-set" aria-hidden="true">${h}</div></div></div>`; };
-  $("#skills").innerHTML = band(G.slice(0,half), "") + band(G.slice(half), "rev") +
-    `<div class="langs"><h3>${esc(S("langs"))}</h3>${langs.map(l => `<div>${l}</div>`).join("")}</div>`;
+  const byGroup = {};
+  ofType("skill").forEach(k => (byGroup[k.group] = byGroup[k.group] || []).push(k));
+  // her yeteneğin hangi iş ve projelerde geçtiği veri.js'teki bağlantılardan çıkar
+  const usedIn = k => ITEMS.filter(x => x.type !== "skill" && skillsOf(x).some(y => y.id === k.id)).map(x => x.type === "job" ? T(x.org) : T(x.title));
+  const row = (h, inner) => `<div class="srow"><h3>${esc(h)}</h3><div class="spills">${inner}</div></div>`;
+  $("#skills").innerHTML = Object.entries(byGroup).map(([g,list]) => row(T(SKILL_GROUPS[g]) || g, list.map(k => {
+      const u = usedIn(k); return `<button type="button" class="sk" data-u="${esc(u.join("|"))}">${esc(T(k.title))}${u.length ? `<sup>${u.length}</sup>` : ""}</button>`; }).join(""))).join("")
+    + row(S("langs"), langs.map(l => `<span class="sk plain">${l}</span>`).join(""))
+    + `<p class="sused" id="sused" aria-live="polite"></p>`;
+  const say = $("#sused"), idle = () => { say.textContent = S(coarse ? "sk_hint_t" : "sk_hint"); say.classList.remove("on"); };
+  idle();
+  $$("#skills button.sk").forEach(b => {
+    const show = () => {
+      $$("#skills .sk.sel").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); $("#skills").classList.add("pick");
+      const u = b.dataset.u ? b.dataset.u.split("|") : [];
+      say.innerHTML = u.length ? `${esc(S("sk_used"))} ${u.map(x => `<b>${esc(x)}</b>`).join(", ")}` : esc(S("sk_none")); say.classList.add("on");
+    };
+    const hide = () => { b.classList.remove("sel"); $("#skills").classList.remove("pick"); idle(); };
+    b.addEventListener("focus", show); b.addEventListener("blur", hide); b.addEventListener("click", show);
+    if (!coarse){ b.addEventListener("pointerenter", show); b.addEventListener("pointerleave", hide); }
+  });
 }
 
 function renderSocials(){
@@ -1216,11 +1229,11 @@ addEventListener("scroll", () => {
       const right = Math.max(...$$(".hero h1 .line > span").map(e => e.getBoundingClientRect().right));
       if (W - right > 340) return {left:right + 40, top:H*.15, w:W - right - 90, h:H*.56};
     }
-    const top = Math.max(84, H*.09), bottom = hb.top - hr.top - H*.04;
-    return {left:W*.05, top, w:W*.9, h:Math.max(60, bottom - top)};
+    const top = 72, bottom = hb.top - hr.top - H*.025;
+    return {left:W*.03, top, w:W*.94, h:Math.max(60, bottom - top)};
   }
   function sample(k){
-    const g = region(k), rw = Math.ceil(g.w), rh = Math.ceil(g.h), cap = W < 700 ? 850 : 2300;
+    const g = region(k), rw = Math.ceil(g.w), rh = Math.ceil(g.h), cap = W < 700 ? 1100 : 3000;
     off.width = rw; off.height = rh; octx.fillStyle = octx.strokeStyle = "#000"; octx.lineCap = octx.lineJoin = "round";
     let step;
     const at = k.indexOf("@");
@@ -1229,7 +1242,7 @@ addEventListener("scroll", () => {
       step = Math.max(3, Math.round(size/60));
     } else {
       const font = px => `800 ${px}px ${SANS}`;
-      const fit = lines => { octx.font = font(100); const w = Math.max(...lines.map(l => octx.measureText(l).width))/100; return Math.min(rh/(lines.length*1.05), (rw*.96)/w, 230); };
+      const fit = lines => { octx.font = font(100); const w = Math.max(...lines.map(l => octx.measureText(l).width))/100; return Math.min(rh/(lines.length*1.05), (rw*.98)/w, 460); };
       let lines = [k], size = fit(lines);
       if (k.includes(" ")){ const two = k.split(" "), s2 = fit(two); if (s2 > size*1.25){ lines = two; size = s2; } }
       octx.font = font(size); octx.textAlign = "center"; octx.textBaseline = "middle";
@@ -1367,6 +1380,7 @@ addEventListener("scroll", () => {
     }
     for (let i=0;i<3;i++) col[i] += (colT[i]-col[i])*.06;
     ctx.fillStyle = `rgb(${col[0]|0},${col[1]|0},${col[2]|0})`;
+    const pr = W < 700 ? 1.25 : 1.6;
     const forming = phase === "form", cx = center.x, cy = center.y + shift;
     for (const p of parts){
       if (forming && p.on && phaseT >= p.dl){
@@ -1387,7 +1401,7 @@ addEventListener("scroll", () => {
       for (const w of waves){ const ex = p.x-w.x, ey = p.y-w.y, ed = Math.hypot(ex,ey) || 1; if (Math.abs(ed - w.t*1000) < 34){ const f = 4.5*(1 - w.t/1.1); p.vx += ex/ed*f; p.vy += ey/ed*f; } }
       p.x += p.vx; p.y += p.vy;
       const a = p.a*fade;
-      if (a > .02){ ctx.globalAlpha = a; ctx.fillRect(p.x-1.2, p.y-1.2, 2.4, 2.4); }
+      if (a > .02){ ctx.globalAlpha = a; ctx.fillRect(p.x-pr, p.y-pr, pr*2, pr*2); }
     }
     ctx.globalAlpha = 1;
     for (const w of waves){ const a = 1 - w.t/1.1; ctx.strokeStyle = `rgba(51,70,255,${a*.35})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(w.x, w.y, w.t*1000, 0, Math.PI*2); ctx.stroke(); }
@@ -1482,16 +1496,6 @@ if (!coarse && !reduce){
   const step = () => { x += (tx-x)*.09; y += (ty-y)*.09; st.style.setProperty("--ry", x.toFixed(2)+"deg"); st.style.setProperty("--rx", y.toFixed(2)+"deg");
     run = Math.abs(tx-x) + Math.abs(ty-y) > .02 ? requestAnimationFrame(step) : 0; };
   $("#projeler").addEventListener("pointermove", e => { tx = (e.clientX/innerWidth - .5)*16; ty = (e.clientY/innerHeight - .5)*-12; if (!run) run = requestAnimationFrame(step); });
-}
-
-/* ---------- yetenek bantları: kaydırma hızıyla hızlanır ---------- */
-if (!reduce){
-  let ly = scrollY, v = 0;
-  setInterval(() => {
-    const d = Math.abs(scrollY - ly); ly = scrollY; v += (Math.min(5, d/60) - v)*.25;
-    const r = $("#skills").getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    $$(".mq-in").forEach(m => { const a = m.getAnimations()[0]; if (a) a.playbackRate = 1 + v; });
-  }, 60);
 }
 
 /* ---------- iletişim küresi ---------- */
@@ -1731,7 +1735,7 @@ function markReveal(){
   tag(".row", "rv", 80);
   tag(".pblock .tag, .pblock h3, .pblock p, .pblock .chips, .pblock .plinks", "rv", 70);
   tag(".slot", "rv-zoom");
-  tag(".mq", "rv", 120); tag(".langs > div", "rv", 90);
+  tag(".srow", "rv", 90);
   tag(".post", "rv", 70);
   tag(".all, .contact .lead, .hello, .mail, .socials, .cform, .or", "rv", 80);
   tag(".vid", "rv-zoom");
