@@ -21,7 +21,7 @@ const PROFILE = {
     { label: "Instagram", url: "https://www.instagram.com/dogukansansar/" },
   ],
   languages: { tr: "Türkçe (ana dil) · İngilizce (B2) · Almanca (A2)", en: "Turkish (native) · English (B2) · German (A2)" },
-  cvPdf: { tr: "assets/cv/Dogukan-Sansar-CV-TR.pdf", en: "assets/cv/Dogukan-Sansar-CV-EN.pdf" },
+  cvPdf: { tr: "/assets/cv/Dogukan-Sansar-CV-TR.pdf", en: "/assets/cv/Dogukan-Sansar-CV-EN.pdf" },
 };
 
 const ITEMS = [
@@ -46,24 +46,24 @@ const ITEMS = [
   { id: "testlab", type: "project", year: 2025.5, title: { tr: "Pentest Test Labı", en: "Pentest Test Lab" },
     desc: { tr: "Farklı zorluk seviyelerinde 4 test makinesi ve bir Active Directory laboratuvarından oluşan kendi test ortamım. Önce kendim için kurdum, herkesin işine yarayacağını fark edince ekip arkadaşlarımla paylaştım.",
             en: "My own test environment: 4 test machines of varying difficulty plus an Active Directory lab. I built it for myself first, then shared it with my teammates once I saw how useful it was." },
-    links: ["me", "fordefence", "pentest", "ad", "linux", "kali"], url: "yazi.html?y=pentest-test-labi" },
+    links: ["me", "fordefence", "pentest", "ad", "linux", "kali"], url: "/blog/pentest-test-labi/" },
   { id: "xsslab", type: "project", year: 2026.6, title: { tr: "XSS Akademi", en: "XSS Academy" },
     desc: { tr: "Kendi öğrenimim için yaptığım, teori ve uygulamayı birleştiren, seviye seviye ilerleyen bir XSS eğitim platformu. Her seviyede açıklama, savunmasız kod örneği, ipucu ve çözüm var.",
             en: "A level-based XSS training platform I built for my own learning, combining theory and practice. Each level has an explanation, vulnerable code sample, hint and solution." },
-    links: ["me", "websec", "node", "js"], url: "yazi.html?y=xss-akademi" },
+    links: ["me", "websec", "node", "js"], url: "/blog/xss-akademi/" },
   { id: "orbit", type: "project", year: 2026.53, title: "Orbit",
     desc: { tr: "Kendi sunucumda çalışan, WhatsApp ve Telegram üzerinden konuşan, sesle uyanan ve sesimden beni tanıyan yapay zekâ asistanı. Takvim, mail, hatırlatma ve toplantı notlarını tek yerde topluyor.",
             en: "A self-hosted AI assistant that talks over WhatsApp and Telegram, wakes up by voice and recognises me by my voice. It brings calendar, mail, reminders and meeting notes together." },
-    links: ["me", "python", "fastapi", "nextjs", "ts", "docker", "postgres", "redis", "llm", "voice"], url: "yazi.html?y=orbit", site: "https://orbit.edogu.online/" },
+    links: ["me", "python", "fastapi", "nextjs", "ts", "docker", "postgres", "redis", "llm", "voice"], url: "/blog/orbit/", site: "https://orbit.edogu.online/" },
   { id: "site", type: "project", year: 2026.97, title: { tr: "Bu site", en: "This site" },
     desc: { tr: "Şu an gezdiğin site: imleçle açık aranan bir açılış, saatime göre değişen bir \"Şu an\" bölümü, her projeye özel hareketli sahneler, ~ tuşuyla açılan gizli bir terminal ve Markdown dosyalarından kendiliğinden oluşan bir CTF ve blog bölümü.",
             en: "The site you're on: an opening where you hunt for flaws with your cursor, a \"right now\" section that follows my day, an animated scene for every project, a hidden terminal behind the ~ key and a CTF and blog section built automatically from Markdown files." },
-    links: ["me", "js"], url: "yazi.html?y=bu-site" },
+    links: ["me", "js"], url: "/blog/bu-site/" },
   { id: "reconsuite", type: "project", year: 2026.72, title: "ReconSuite",
     with: { name: "Mert Ergün", url: "https://github.com/Mert305" },
     desc: { tr: "Mert Ergün ile birlikte geliştirdiğimiz, bug bounty ve sızma testi sırasında keşiften rapora kadar yardımcı olan bir Chrome eklentisi. Aktif testler yalnızca kapsam listesindeki hedeflerde ve açık onayla çalışıyor.",
             en: "A Chrome extension we built with Mert Ergün that helps during bug bounty and penetration testing, from recon to reporting. Active tests only run on in-scope targets with explicit consent." },
-    links: ["me", "websec", "pentest", "js", "chromeext", "reporting"], url: "yazi.html?y=reconsuite", site: "https://reconsuite.edogu.online/" },
+    links: ["me", "websec", "pentest", "js", "chromeext", "reporting"], url: "/blog/reconsuite/", site: "https://reconsuite.edogu.online/" },
 
   // ---- Yetenekler / Skills  (yılı otomatik)
   { id: "pentest", type: "skill", title: { tr: "Sızma Testi", en: "Penetration Testing" }, group: "sec" },
@@ -155,9 +155,10 @@ const CERTS = [
 ];
 
 /* ---- Ortak yardımcılar ---- */
-let lang = null;
-try { lang = localStorage.getItem("lang"); } catch (e) {}
-if (lang !== "tr" && lang !== "en") lang = (navigator.language || "tr").toLowerCase().startsWith("en") ? "en" : "tr";
+// Dil: /en/ sayfası İngilizce açılır; ana sayfa, ziyaretçi değiştirmediyse Türkçedir (arama motorları da Türkçe görür).
+let lang = document.documentElement.dataset.lang || null;
+if (!lang) try { lang = localStorage.getItem("lang"); } catch (e) {}
+if (lang !== "tr" && lang !== "en") lang = "tr";
 function setLang(l) { lang = l; try { localStorage.setItem("lang", l); } catch (e) {} document.documentElement.lang = l; }
 const T = (v) => (v == null ? "" : typeof v === "object" && !Array.isArray(v) ? (v[lang] ?? v.tr ?? v.en) : v);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -171,7 +172,7 @@ const withHtml = (x) => {
   return lang === "tr" ? `${a} ile` : `with ${a}`;
 };
 const SKILL_GROUPS = { sec: { tr: "Güvenlik", en: "Security" }, tool: { tr: "Araçlar", en: "Tools" }, dev: { tr: "Yazılım", en: "Development" }, ai: { tr: "Yapay Zekâ", en: "AI" } };
-const BASE = "";
+const BASE = "/";
 const rootUrl = (u) => u;
 async function loadPosts() {
   try { const r = await fetch(BASE + "yazilar/liste.json", { cache: "no-cache" }); return r.ok ? await r.json() : []; } catch (e) { return []; }

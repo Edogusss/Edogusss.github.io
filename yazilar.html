@@ -3,20 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CTF ve blog — Doğukan Sansar</title>
-<meta name="description" content="Doğukan Sansar'ın CTF çözümleri ve siber güvenlik yazıları.">
-<meta property="og:title" content="CTF ve blog — Doğukan Sansar">
+<title>Siber güvenlik ve yapay zekâ blogu, CTF çözümleri — Doğukan Sansar</title>
+<meta name="description" content="Türkçe siber güvenlik ve yapay zekâ yazıları, HackTheBox CTF çözümleri: phishing, Nmap, sızma testi, XSS ve daha fazlası. Yazan: pentester Doğukan Sansar (Edogu).">
+<meta property="og:title" content="Siber güvenlik ve yapay zekâ blogu — Doğukan Sansar">
 <meta property="og:description" content="CTF çözümleri ve siber güvenlik yazıları.">
+<meta property="og:url" content="https://edogu.online/yazilar.html">
+<meta property="og:type" content="website">
 <meta property="og:image" content="https://edogu.online/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://edogu.online/yazilar.html">
 <meta name="author" content="Talha Doğukan Sansar">
 <meta name="theme-color" content="#F2F4F7">
-<link rel="icon" href="assets/avatar.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/assets/logo-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/blog.css">
+<link rel="stylesheet" href="/assets/blog.css">
 </head>
 <body>
 <header class="nav"></header>
@@ -24,7 +30,7 @@
 <main>
   <section class="lhead">
     <h1 id="title">CTF ve blog</h1>
-    <p id="sub"></p>
+    <p id="sub">CTF çözümlerim, siber güvenlik ve yapay zekâ üzerine yazılarım.</p>
     <div class="stats" id="stats"></div>
   </section>
 
@@ -42,7 +48,7 @@
 
 <footer class="foot"></footer>
 
-<script src="assets/blog.js"></script>
+<script src="/assets/blog.js"></script>
 <script>
 {
 let all = [], error = false, first = true;
@@ -61,7 +67,7 @@ function syncUrl() {
 
 function render() {
   const t = u();
-  document.title = `${t.title} — Doğukan Sansar`;
+  if (lang === "en") document.title = `${t.title} — Doğukan Sansar`;
   $("title").textContent = t.title;
   $("sub").textContent = t.sub;
   $("search").placeholder = t.search;
@@ -95,7 +101,7 @@ function render() {
     const isCtf = p.tur === "ctf";
     const ctfMeta = isCtf ? [p.platform, p.kategori].filter(Boolean).map(esc).join(" · ") : "";
     const diff = isCtf && p.zorluk ? `<span class="diff ${esc(String(p.zorluk).toLocaleLowerCase("tr"))}">${esc(diffText(p.zorluk))}</span>` : "";
-    return `<a class="prow${first ? " enter" : ""}" style="animation-delay:${first ? i * 60 : 0}ms" href="yazi.html?y=${encodeURIComponent(p.slug)}">
+    return `<a class="prow${first ? " enter" : ""}" style="animation-delay:${first ? i * 60 : 0}ms" href="/blog/${encodeURIComponent(p.slug)}/">
       <div class="when">${isNaN(d) ? "" : `<b>${d.getDate()}</b>${esc(fmtDate(p.tarih, { month: "short", year: "numeric" }))}`}</div>
       <div>
         <div class="meta-line"><span class="badge ${isCtf ? "ctf" : ""}">${isCtf ? "CTF" : "Blog"}</span>${ctfMeta ? `<span>${ctfMeta}</span>` : ""}${diff}${p.dakika ? `<span>${p.dakika} ${t.min}</span>` : ""}</div>

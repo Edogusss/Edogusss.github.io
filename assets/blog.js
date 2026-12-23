@@ -1,8 +1,9 @@
 /* CTF ve blog sayfalarının ortak yardımcıları */
 const UI = {
   tr: {
+    k1: "Siber güvenlik", k2: "Sızma testi", k3: "Yapay zekâ",
     about: "Hakkımda", projects: "Projeler", blog: "CTF ve blog", home: "Ana sayfa", top: "Başa dön",
-    title: "CTF ve blog", sub: "CTF çözümlerim ve siber güvenlik üzerine yazılarım.",
+    title: "CTF ve blog", sub: "CTF çözümlerim, siber güvenlik ve yapay zekâ üzerine yazılarım.",
     all: "Tümü", ctf: "CTF", post: "Blog", search: "Başlık, etiket ya da platform ara",
     ctfCount: "CTF çözümü", blogCount: "blog yazısı", platforms: "platform",
     min: "dk okuma", back: "Tüm yazılar", prev: "Önceki yazı", next: "Sonraki yazı",
@@ -13,6 +14,7 @@ const UI = {
     offline: "Yazılar yüklenemedi. Dosyayı çift tıklayarak açtıysan yazılar görünmez; siteyi GitHub Pages ya da yerel bir sunucu üzerinden açman gerekiyor.",
   },
   en: {
+    k1: "Cyber security", k2: "Penetration testing", k3: "AI",
     about: "About", projects: "Projects", blog: "CTF & blog", home: "Home", top: "Back to top",
     title: "CTF & blog", sub: "My CTF write-ups and posts on cyber security (in Turkish).",
     all: "All", ctf: "CTF", post: "Blog", search: "Search title, tag or platform",
@@ -29,7 +31,7 @@ const DIFF_EN = { Kolay: "Easy", Orta: "Medium", Zor: "Hard" };
 
 let lang = null;
 try { lang = localStorage.getItem("lang"); } catch (e) {}
-if (lang !== "tr" && lang !== "en") lang = (navigator.language || "tr").toLowerCase().startsWith("en") ? "en" : "tr";
+if (lang !== "tr" && lang !== "en") lang = "tr"; // varsayılan Türkçe: arama motorları da sayfayı Türkçe görür
 const u = () => UI[lang];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -61,7 +63,7 @@ function fmtDate(iso, opts = { day: "numeric", month: "long", year: "numeric" })
 }
 
 async function loadList() {
-  const r = await fetch("yazilar/liste.json", { cache: "no-cache" });
+  const r = await fetch("/yazilar/liste.json", { cache: "no-cache" });
   if (!r.ok) throw new Error(r.status);
   const d = await r.json();
   return (Array.isArray(d) ? d : d.yazilar || []).filter((p) => !p.taslak)
@@ -72,11 +74,11 @@ function mountChrome(onLang) {
   document.documentElement.lang = lang;
   const t = u();
   document.querySelector(".nav").innerHTML = `
-    <a href="index.html" class="brand"><img src="assets/avatar.jpg" alt="" width="32" height="32">Doğukan Sansar</a>
+    <a href="/" class="brand"><img src="/assets/avatar.jpg" alt="" width="32" height="32">Doğukan Sansar</a>
     <div class="nav-links">
-      <a href="index.html#hakkimda">${t.about}</a>
-      <a href="index.html#projeler">${t.projects}</a>
-      <a href="yazilar.html" class="on">${t.blog}</a>
+      <a href="/#hakkimda">${t.about}</a>
+      <a href="/#projeler">${t.projects}</a>
+      <a href="/yazilar.html" class="on">${t.blog}</a>
       <div class="lang" role="group" aria-label="Dil / Language">
         <button type="button" data-lang="tr" aria-pressed="${lang === "tr"}">TR</button>
         <button type="button" data-lang="en" aria-pressed="${lang === "en"}">EN</button>
@@ -84,7 +86,7 @@ function mountChrome(onLang) {
     </div>`;
   document.querySelector(".foot").innerHTML = `
     <span>© ${new Date().getFullYear()} Doğukan Sansar</span>
-    <nav><a href="index.html">${t.home}</a><a href="yazilar.html">${t.blog}</a><a href="#" id="toTop">${t.top}</a></nav>`;
+    <nav><a href="/">${t.home}</a><a href="/yazilar.html">${t.blog}</a><a href="/konu/siber-guvenlik/">${t.k1}</a><a href="/konu/sizma-testi/">${t.k2}</a><a href="/konu/yapay-zeka/">${t.k3}</a><a href="#" id="toTop">${t.top}</a></nav>`;
   $("toTop").onclick = (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); };
   document.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => {
     lang = b.dataset.lang;

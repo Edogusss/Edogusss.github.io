@@ -7,7 +7,7 @@ Her yazı, `yazilar/` klasöründe bir `.md` (Markdown) dosyasıdır. Liste kend
 1. `yazilar/_sablon.md` dosyasını kopyala.
 2. Kopyanın adını değiştir, örneğin `htb-lame.md` ya da `ilk-blog-yazim.md`.
    - Dosya adında **Türkçe karakter ve boşluk olmasın**, kelimeler arasına tire koy.
-   - Dosyanın adı, yazının adresi olur: `yazi.html?y=htb-lame`
+   - Dosyanın adı, yazının adresi olur: `edogu.online/blog/htb-lame/`
 3. En üstteki `---` arasındaki bilgileri doldur:
 
 | Alan | Ne yazılır | Örnek |

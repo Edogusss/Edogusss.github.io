@@ -61,7 +61,7 @@ function build() {
   return { posts, warnings };
 }
 
-module.exports = { build };
+module.exports = { build, parseFrontMatter };
 
 if (require.main === module) {
   const { posts, warnings } = build();
@@ -75,7 +75,9 @@ if (require.main === module) {
   const urls = [
     { loc: `${SITE}/`, lastmod: today, pr: "1.0" },
     { loc: `${SITE}/yazilar.html`, lastmod: posts[0]?.tarih || today, pr: "0.8" },
-    ...posts.map((p) => ({ loc: `${SITE}/yazi.html?y=${encodeURIComponent(p.slug)}`, lastmod: p.tarih || today, pr: "0.6" })),
+    { loc: `${SITE}/en/`, lastmod: today, pr: "0.8" },
+    ...require("./konular.js").map((k) => ({ loc: `${SITE}/konu/${k.slug}/`, lastmod: posts.filter(k.uygun)[0]?.tarih || today, pr: "0.7" })),
+    ...posts.map((p) => ({ loc: `${SITE}/blog/${encodeURIComponent(p.slug)}/`, lastmod: p.tarih || today, pr: "0.6" })),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     urls.map((u) => `  <url><loc>${u.loc.replace(/&/g, "&amp;")}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.pr}</priority></url>`).join("\n") +
